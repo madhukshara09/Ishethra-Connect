@@ -1,0 +1,6 @@
+{
+  "name": "Ishethra International Residential School",
+  "description": "Mobile-first campus companion for Ishethra International Residential School — a 56-acre, screen-free, Gurukula-ICSE residential school in Pungambadi, Karur, Tamil Nadu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
