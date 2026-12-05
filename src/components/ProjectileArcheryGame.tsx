@@ -1060,10 +1060,14 @@ export function ProjectileArcheryGame({
       role="dialog"
       aria-modal="true"
       aria-label="Ishethra Projectile Archery Physics Arena"
-      className="absolute inset-0 z-50 bg-[#F4ECDC] flex flex-col overflow-hidden"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 md:absolute lg:fixed z-50 bg-[#F4ECDC] lg:bg-[#1C1917]/65 lg:backdrop-blur-sm flex items-stretch lg:items-center justify-center lg:p-6"
     >
+      <div className="w-full h-full lg:max-w-4xl lg:h-[min(820px,92vh)] bg-[#F4ECDC] lg:rounded-[28px] lg:border lg:border-black/15 lg:shadow-[0_28px_72px_-12px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden">
       {/* Top Arena Bar with Back to App */}
-      <header className="h-[54px] shrink-0 px-3.5 bg-[#F4ECDC]/90 backdrop-blur-md border-b border-black/[0.06] flex items-center justify-between gap-2">
+      <header className="h-[54px] shrink-0 px-3.5 lg:px-5 bg-[#F4ECDC]/90 backdrop-blur-md border-b border-black/[0.06] flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={onClose}
@@ -1100,7 +1104,8 @@ export function ProjectileArcheryGame({
 
       {/* SCREEN 1: START SCREEN & INTER-HOUSE LEADERBOARD */}
       {screen === 'START' && (
-        <div className="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-6 space-y-4">
+        <div className="flex-1 overflow-y-auto no-scrollbar px-4 lg:px-6 pt-4 lg:pt-5 pb-6 space-y-4 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start">
+          <div className="space-y-4 lg:col-span-7">
           {/* Hero Header Card */}
           <section className="relative overflow-hidden bg-[#1C1917] text-white rounded-3xl p-5 shadow-[0_16px_38px_-12px_rgba(28,25,23,0.42)]">
             <div
@@ -1217,7 +1222,9 @@ export function ProjectileArcheryGame({
               })}
             </div>
           </section>
+          </div>
 
+          <div className="space-y-4 lg:col-span-5 lg:sticky lg:top-0">
           {/* Primary Launch Button */}
           <button
             type="button"
@@ -1286,12 +1293,13 @@ export function ProjectileArcheryGame({
               })}
             </div>
           </section>
+          </div>
         </div>
       )}
 
       {/* SCREEN 2: LIVE 60FPS PHYSICS CANVAS ARENA */}
       {screen === 'PLAYING' && (
-        <div className="flex-1 flex flex-col overflow-y-auto no-scrollbar px-3.5 pt-2.5 pb-4 gap-2.5">
+        <div className="flex-1 flex flex-col overflow-y-auto no-scrollbar px-3.5 lg:px-5 pt-2.5 lg:pt-3.5 pb-4 gap-2.5 lg:gap-3.5">
           {/* Sleek #1C1917 Top HUD Strip */}
           <div className="bg-[#1C1917] text-white rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-sm shrink-0">
             <div className="flex items-center gap-2 min-w-0">
@@ -1346,7 +1354,7 @@ export function ProjectileArcheryGame({
           {/* 60fps HTML5 Physics Canvas Stage */}
           <div
             ref={containerRef}
-            className="relative w-full flex-1 min-h-[215px] max-h-[305px] rounded-3xl overflow-hidden border border-black/[0.08] shadow-[0_10px_28px_-12px_rgba(28,25,23,0.18)] bg-[#F4ECDC]"
+            className="relative w-full flex-1 min-h-[215px] max-h-[305px] lg:min-h-[330px] lg:max-h-[410px] rounded-3xl overflow-hidden border border-black/[0.08] shadow-[0_10px_28px_-12px_rgba(28,25,23,0.18)] bg-[#F4ECDC]"
           >
             <canvas
               ref={canvasRef}
@@ -1367,8 +1375,9 @@ export function ProjectileArcheryGame({
             </div>
           </div>
 
+          <div className="flex flex-col gap-2.5 lg:grid lg:grid-cols-12 lg:gap-3.5 lg:items-stretch shrink-0">
           {/* Compact Non-Blocking ICSE Physics Readout Strip */}
-          <section className="bg-white/92 backdrop-blur-md rounded-2xl border border-black/[0.06] px-3.5 py-2.5 space-y-1.5 shrink-0">
+          <section className="bg-white/92 backdrop-blur-md rounded-2xl border border-black/[0.06] px-3.5 py-2.5 lg:p-4 space-y-1.5 lg:space-y-3 shrink-0 lg:col-span-5 flex flex-col justify-between">
             {lastShot ? (
               <>
                 <div className="grid grid-cols-3 gap-2 text-center font-mono tabular-nums">
@@ -1438,7 +1447,7 @@ export function ProjectileArcheryGame({
           </section>
 
           {/* Tactile Launch Controls Deck */}
-          <section className="bg-white/95 backdrop-blur-md rounded-3xl border border-black/[0.06] shadow-[0_10px_28px_-12px_rgba(28,25,23,0.12)] p-4 space-y-3.5 shrink-0">
+          <section className="bg-white/95 backdrop-blur-md rounded-3xl border border-black/[0.06] shadow-[0_10px_28px_-12px_rgba(28,25,23,0.12)] p-4 space-y-3.5 shrink-0 lg:col-span-7">
             {/* Launch Angle (θ) Slider + Fine-Tune Buttons */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
@@ -1529,12 +1538,14 @@ export function ProjectileArcheryGame({
               </span>
             </button>
           </section>
+          </div>
         </div>
       )}
 
       {/* SCREEN 3: SUMMARY & LEARNING CARD */}
       {screen === 'SUMMARY' && (
-        <div className="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-6 space-y-4">
+        <div className="flex-1 overflow-y-auto no-scrollbar px-4 lg:px-6 pt-4 lg:pt-6 pb-6 space-y-4 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start">
+          <div className="space-y-4 lg:col-span-6">
           <section className="relative overflow-hidden bg-[#1C1917] text-white rounded-3xl p-5 shadow-[0_18px_40px_-14px_rgba(28,25,23,0.45)] space-y-4">
             <div
               aria-hidden="true"
@@ -1609,7 +1620,9 @@ export function ProjectileArcheryGame({
               </span>
             </section>
           )}
+          </div>
 
+          <div className="space-y-4 lg:col-span-6">
           {/* Shot-by-Shot ICSE Learning Breakdown */}
           <section className="bg-white/92 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_24px_-10px_rgba(28,25,23,0.08)] p-4.5 space-y-3">
             <h3 className="text-sm font-bold text-[#1C1917]">
@@ -1694,8 +1707,10 @@ export function ProjectileArcheryGame({
               </button>
             </div>
           </div>
+          </div>
         </div>
       )}
+      </div>
     </motion.div>
   );
 }

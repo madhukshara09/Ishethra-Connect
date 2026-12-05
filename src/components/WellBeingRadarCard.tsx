@@ -165,7 +165,7 @@ export function WellBeingRadarCard({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
-            className="border-t border-black/[0.05] divide-y divide-black/[0.05]"
+            className="border-t border-black/[0.05] divide-y divide-black/[0.05] md:divide-y-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-3.5 md:p-4 md:bg-[#F4ECDC]/35"
           >
             {assessments.map((item) => {
               const adm = item.student.admissionNo;
@@ -179,7 +179,10 @@ export function WellBeingRadarCard({
                   : 'Day Scholar';
 
               return (
-                <div key={adm} className="p-4 space-y-3">
+                <div
+                  key={adm}
+                  className="p-4 space-y-3 md:bg-white md:rounded-2xl md:border md:border-black/[0.06] md:shadow-[0_4px_16px_-8px_rgba(28,25,23,0.08)] md:flex md:flex-col md:justify-between"
+                >
                   {/* Top Row: Student Name + Pill Classification */}
                   <div className="flex items-start justify-between gap-2.5">
                     <div className="min-w-0">

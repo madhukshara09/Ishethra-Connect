@@ -175,7 +175,7 @@ export function AddNewStudentSheet({
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
-          className="fixed inset-0 md:absolute z-50 bg-[#1C1917]/50 backdrop-blur-[3px] flex items-end justify-center"
+          className="fixed inset-0 md:absolute lg:fixed z-50 bg-[#1C1917]/50 backdrop-blur-[3px] flex items-end lg:items-center justify-center lg:p-6"
         >
           <motion.div
             key="add-student-sheet"
@@ -183,15 +183,15 @@ export function AddNewStudentSheet({
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 330 }}
-            className="w-full h-[90%] bg-[#F4ECDC] rounded-t-[30px] border-t border-black/10 shadow-[0_-20px_50px_-12px_rgba(28,25,23,0.35)] flex flex-col overflow-hidden"
+            className="w-full lg:max-w-2xl h-[90%] lg:h-auto lg:max-h-[88vh] bg-[#F4ECDC] rounded-t-[30px] lg:rounded-3xl border-t lg:border border-black/10 shadow-[0_-20px_50px_-12px_rgba(28,25,23,0.35)] lg:shadow-2xl flex flex-col overflow-hidden"
           >
             {/* Grab Handle */}
-            <div className="pt-2.5 pb-1 flex justify-center shrink-0">
+            <div className="pt-2.5 pb-1 flex justify-center shrink-0 lg:hidden">
               <div className="w-10 h-1 rounded-full bg-[#1C1917]/20" />
             </div>
 
             {/* Header */}
-            <div className="px-5 pt-1 pb-3 border-b border-black/[0.06] flex items-center justify-between gap-2 shrink-0">
+            <div className="px-5 pt-1 lg:pt-4 pb-3 border-b border-black/[0.06] flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-9 h-9 rounded-2xl bg-[#FF7300] text-white flex items-center justify-center shrink-0 shadow-sm">
                   <UserPlus className="w-4.5 h-4.5" />
@@ -669,7 +669,7 @@ export function CsvBulkImportSheet({
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
-          className="fixed inset-0 md:absolute z-50 bg-[#1C1917]/50 backdrop-blur-[3px] flex items-end justify-center"
+          className="fixed inset-0 md:absolute lg:fixed z-50 bg-[#1C1917]/50 backdrop-blur-[3px] flex items-end lg:items-center justify-center lg:p-6"
         >
           <motion.div
             key="csv-import-sheet"
@@ -677,13 +677,13 @@ export function CsvBulkImportSheet({
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 330 }}
-            className="w-full max-h-[85%] bg-[#F4ECDC] rounded-t-[30px] border-t border-black/10 shadow-[0_-20px_50px_-12px_rgba(28,25,23,0.35)] flex flex-col overflow-hidden"
+            className="w-full lg:max-w-2xl max-h-[85%] lg:max-h-[86vh] bg-[#F4ECDC] rounded-t-[30px] lg:rounded-3xl border-t lg:border border-black/10 shadow-[0_-20px_50px_-12px_rgba(28,25,23,0.35)] lg:shadow-2xl flex flex-col overflow-hidden"
           >
-            <div className="pt-2.5 pb-1 flex justify-center shrink-0">
+            <div className="pt-2.5 pb-1 flex justify-center shrink-0 lg:hidden">
               <div className="w-10 h-1 rounded-full bg-[#1C1917]/20" />
             </div>
 
-            <div className="px-5 pt-1 pb-3 border-b border-black/[0.06] flex items-center justify-between gap-2 shrink-0">
+            <div className="px-5 pt-1 lg:pt-4 pb-3 border-b border-black/[0.06] flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-9 h-9 rounded-2xl bg-[#1C1917] text-[#D3D405] flex items-center justify-center shrink-0">
                   <FileSpreadsheet className="w-4.5 h-4.5" />

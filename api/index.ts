@@ -88,6 +88,22 @@ const app = express();
 app.use(express.json({ limit: '8mb' }));
 
 app.post('/api/assistant', async (req, res) => {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+  const runWithTimeout = async <T,>(promise: Promise<T>): Promise<T> => {
+    return await Promise.race([
+      promise,
+      new Promise<never>((_resolve, reject) => {
+        controller.signal.addEventListener(
+          'abort',
+          () => reject(new Error('ASSISTANT_TIMEOUT')),
+          { once: true }
+        );
+      }),
+    ]);
+  };
+
   try {
     const {
       messages,
@@ -131,46 +147,79 @@ app.post('/api/assistant', async (req, res) => {
         ? systemInstruction.trim().slice(0, 12000)
         : buildSystemInstruction(safeLang, liveContext);
 
-    const response = await ai.models.generateContent({
-      model: MODEL_NAME,
-      contents: sanitizedHistory,
-      config: {
-        systemInstruction: finalSystemInstruction,
-        thinkingConfig: {
-          thinkingLevel: ThinkingLevel.LOW,
+    const response = await runWithTimeout(
+      ai.models.generateContent({
+        model: SCANNER_MODEL_NAME,
+        contents: sanitizedHistory,
+        config: {
+          systemInstruction: finalSystemInstruction,
+          thinkingConfig: {
+            thinkingLevel: ThinkingLevel.MINIMAL,
+          },
+          abortSignal: controller.signal,
         },
-      },
-    });
+      })
+    );
 
     const replyText = response.text?.trim();
     if (!replyText) {
       return res.status(502).json({
-        error: 'Ishethra Sahayak could not generate a reply right now. Please try again.',
+        error: 'Ishethra Sahayak returned an empty response. Please try again.',
+        model: SCANNER_MODEL_NAME,
       });
     }
 
     return res.json({ reply: replyText });
   } catch (err: unknown) {
-    const message =
-      err instanceof Error ? err.message : 'Unable to reach Ishethra Sahayak right now.';
+    const rawMessage =
+      err instanceof Error
+        ? err.message
+        : typeof err === 'string'
+          ? err
+          : 'Unknown server error while contacting Gemini.';
+
+    const apiKey = process.env.GEMINI_API_KEY?.trim();
+    const safeDetails =
+      apiKey && rawMessage.includes(apiKey)
+        ? rawMessage.split(apiKey).join('[REDACTED]')
+        : rawMessage;
+
+    if (rawMessage === 'ASSISTANT_TIMEOUT' || (err instanceof Error && err.name === 'AbortError')) {
+      return res.status(504).json({
+        error: 'Ishethra Sahayak timed out after 15 seconds. Please tap Try again.',
+        details: safeDetails,
+        status: 504,
+        model: SCANNER_MODEL_NAME,
+      });
+    }
+
     const status =
       typeof err === 'object' && err !== null && 'status' in err
         ? Number((err as { status?: number }).status) || 500
         : 500;
+    const errorCode =
+      typeof err === 'object' && err !== null && 'code' in err
+        ? String((err as { code?: unknown }).code)
+        : undefined;
 
-    if (status === 401 || status === 403 || message.includes('API_KEY_INVALID')) {
-      return res.status(403).json({
-        error: 'API key error. Please check your Gemini API key in Settings > Secrets.',
-      });
-    }
-    if (status === 429 || message.includes('RESOURCE_EXHAUSTED')) {
-      return res.status(429).json({
-        error: 'Assistant is receiving many requests right now. Please try again in a moment.',
-      });
-    }
-    return res.status(500).json({
-      error: 'Unable to reach Ishethra Sahayak right now. Please try again shortly.',
+    const httpStatus =
+      status === 401 || status === 403 || safeDetails.includes('API_KEY_INVALID')
+        ? 403
+        : status === 429 || safeDetails.includes('RESOURCE_EXHAUSTED')
+          ? 429
+          : status >= 400 && status < 600
+            ? status
+            : 500;
+
+    return res.status(httpStatus).json({
+      error: safeDetails,
+      details: safeDetails,
+      status: httpStatus,
+      code: errorCode,
+      model: SCANNER_MODEL_NAME,
     });
+  } finally {
+    clearTimeout(timeoutId);
   }
 });
 

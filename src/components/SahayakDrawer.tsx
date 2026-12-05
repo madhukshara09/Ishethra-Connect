@@ -170,7 +170,7 @@ export function SahayakDrawer({
     <>
       {/* Gradient-Ring Floating AI Assistant FAB */}
       <div
-        className={`absolute right-4 ${fabBottomClass} z-30 p-[2px] rounded-full bg-gradient-to-tr from-[#FF7300] to-[#D3D405] shadow-[0_12px_28px_-6px_rgba(255,115,0,0.45)]`}
+        className={`absolute lg:fixed right-4 ${fabBottomClass} lg:bottom-6 lg:right-6 z-30 p-[2px] rounded-full bg-gradient-to-tr from-[#FF7300] to-[#D3D405] shadow-[0_12px_28px_-6px_rgba(255,115,0,0.45)]`}
       >
         <button
           type="button"
@@ -200,7 +200,7 @@ export function SahayakDrawer({
             onClick={(e) => {
               if (e.target === e.currentTarget) setOpen(false);
             }}
-            className="absolute inset-0 z-50 bg-[#1C1917]/45 backdrop-blur-[3px] flex items-end justify-center"
+            className="absolute lg:fixed inset-0 z-50 bg-[#1C1917]/45 backdrop-blur-[3px] flex items-end justify-center lg:items-stretch lg:justify-end"
           >
             <motion.div
               key="sahayak-sheet"
@@ -208,15 +208,15 @@ export function SahayakDrawer({
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={{ type: 'spring', damping: 30, stiffness: 330 }}
-              className="w-full h-[86%] bg-[#F4ECDC] rounded-t-[30px] border-t border-black/10 shadow-[0_-20px_50px_-12px_rgba(28,25,23,0.3)] flex flex-col overflow-hidden"
+              className="w-full h-[86%] lg:max-w-md lg:h-full bg-[#F4ECDC] rounded-t-[30px] lg:rounded-none lg:rounded-l-[28px] border-t lg:border-t-0 lg:border-l border-black/10 shadow-[0_-20px_50px_-12px_rgba(28,25,23,0.3)] lg:shadow-[-20px_0_50px_-12px_rgba(28,25,23,0.32)] flex flex-col overflow-hidden"
             >
               {/* Grab handle */}
-              <div className="pt-2.5 pb-1 flex justify-center shrink-0">
+              <div className="pt-2.5 pb-1 flex justify-center shrink-0 lg:hidden">
                 <div className="w-10 h-1 rounded-full bg-[#1C1917]/20" />
               </div>
 
               {/* Drawer Header with Transparent Logo, Active Mode Context Badge & Bilingual Toggle */}
-              <div className="px-4 pt-1 pb-3 border-b border-black/[0.06] space-y-2 shrink-0">
+              <div className="px-4 pt-1 lg:pt-4 pb-3 border-b border-black/[0.06] space-y-2 shrink-0">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <BrandLogoBadge size="xs" />

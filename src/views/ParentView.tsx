@@ -175,13 +175,13 @@ export function ParentView({ admissionNo, activeTab, onNavigateTab }: ParentView
     const filters = isHosteller ? HOSTELLER_PULSE_FILTERS : DAY_SCHOLAR_PULSE_FILTERS;
 
     return (
-      <div className="px-4 pt-5 pb-4 space-y-5">
-        <section className="space-y-3.5">
+      <div className="px-4 lg:px-0 pt-5 lg:pt-2 pb-4 space-y-5">
+        <section className="space-y-3.5 lg:flex lg:items-end lg:justify-between lg:gap-4 lg:space-y-0">
           <div>
             <p className="text-xs font-medium text-[#6B655E]">
               Vanakkam, {student.parentName}
             </p>
-            <h1 className="text-[26px] font-extrabold tracking-tight text-[#1C1917] leading-tight mt-0.5 text-balance">
+            <h1 className="text-[26px] lg:text-[28px] font-extrabold tracking-tight text-[#1C1917] leading-tight mt-0.5 text-balance">
               {isHosteller ? 'Hostel & Campus Pulse' : 'School & Class Pulse'}
             </h1>
           </div>
@@ -280,11 +280,11 @@ export function ParentView({ admissionNo, activeTab, onNavigateTab }: ParentView
                     </div>
                   </div>
 
-                  <div className="divide-y divide-black/[0.05] bg-[#F4ECDC]/45 rounded-2xl border border-black/[0.04]">
+                  <div className="divide-y divide-black/[0.05] md:divide-y-0 md:grid md:grid-cols-2 md:gap-2.5 md:p-2.5 bg-[#F4ECDC]/45 rounded-2xl border border-black/[0.04]">
                     {state.menu.map((meal) => {
                       const Icon = MEAL_ICONS[meal.id];
                       return (
-                        <div key={meal.id} className="p-3.5 space-y-1">
+                        <div key={meal.id} className="p-3.5 md:bg-white/90 md:rounded-xl md:border md:border-black/[0.05] space-y-1">
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-1.5">
                               <Icon className="w-3.5 h-3.5 text-[#FF7300]" />
@@ -337,7 +337,7 @@ export function ParentView({ admissionNo, activeTab, onNavigateTab }: ParentView
         </section>
 
         {/* Weekly Pulse Feed */}
-        <section className="space-y-5">
+        <section>
           {visiblePulsePosts.length === 0 ? (
             <div className="bg-white/85 backdrop-blur-md rounded-3xl border border-black/[0.05] p-8 text-center">
               <p className="text-sm font-bold text-[#1C1917]">
@@ -348,63 +348,67 @@ export function ParentView({ admissionNo, activeTab, onNavigateTab }: ParentView
               </p>
             </div>
           ) : (
-            visiblePulsePosts.map((post) => (
-              <article
-                key={post.id}
-                className="bg-white/88 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_10px_30px_-12px_rgba(28,25,23,0.1)] overflow-hidden"
-              >
-                <div className="aspect-[4/3] w-full bg-[#E9E0CE] overflow-hidden">
-                  <SafeImage
-                    src={post.imageUrl}
-                    alt={post.title}
-                    fallbackTitle={post.title}
-                    tone={post.visualTone}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="p-5">
-                  <div className="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 text-xs text-[#6B655E]">
-                    <span className="font-bold text-[#C85600]">{post.category}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="tabular-nums">{post.timestamp}</span>
-                    {post.house && (
-                      <>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              {visiblePulsePosts.map((post) => (
+                <article
+                  key={post.id}
+                  className="bg-white/88 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_10px_30px_-12px_rgba(28,25,23,0.1)] overflow-hidden flex flex-col"
+                >
+                  <div className="aspect-[4/3] lg:aspect-[16/10] w-full bg-[#E9E0CE] overflow-hidden">
+                    <SafeImage
+                      src={post.imageUrl}
+                      alt={post.title}
+                      fallbackTitle={post.title}
+                      tone={post.visualTone}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 text-xs text-[#6B655E]">
+                        <span className="font-bold text-[#C85600]">{post.category}</span>
                         <span aria-hidden="true">·</span>
-                        <span>{post.house}</span>
-                      </>
-                    )}
-                  </div>
+                        <span className="tabular-nums">{post.timestamp}</span>
+                        {post.house && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span>{post.house}</span>
+                          </>
+                        )}
+                      </div>
 
-                  <h2 className="text-[17px] font-bold tracking-tight text-[#1C1917] leading-snug mt-1.5">
-                    {post.title}
-                  </h2>
-                  <p className="text-[13.5px] text-[#6B655E] leading-relaxed mt-2">
-                    {post.caption}
-                  </p>
+                      <h2 className="text-[17px] font-bold tracking-tight text-[#1C1917] leading-snug mt-1.5">
+                        {post.title}
+                      </h2>
+                      <p className="text-[13.5px] text-[#6B655E] leading-relaxed mt-2">
+                        {post.caption}
+                      </p>
+                    </div>
 
-                  <div className="mt-4 pt-3.5 border-t border-black/[0.05] flex items-center justify-between gap-2">
-                    <span className="text-xs text-[#6B655E]">{post.author}</span>
-                    <button
-                      type="button"
-                      onClick={() => toggleAppreciatePost(post.id)}
-                      aria-pressed={post.appreciatedByParent}
-                      className={`min-h-[36px] px-3 rounded-full inline-flex items-center gap-1.5 text-xs font-semibold active:scale-[0.95] transition-all ${
-                        post.appreciatedByParent
-                          ? 'bg-[#FF7300]/12 text-[#C85600]'
-                          : 'bg-[#F4ECDC]/70 text-[#6B655E] hover:text-[#1C1917]'
-                      }`}
-                    >
-                      <Heart
-                        className={`w-4 h-4 ${
-                          post.appreciatedByParent ? 'fill-[#FF7300] text-[#FF7300]' : ''
+                    <div className="mt-4 pt-3.5 border-t border-black/[0.05] flex items-center justify-between gap-2">
+                      <span className="text-xs text-[#6B655E]">{post.author}</span>
+                      <button
+                        type="button"
+                        onClick={() => toggleAppreciatePost(post.id)}
+                        aria-pressed={post.appreciatedByParent}
+                        className={`min-h-[36px] px-3 rounded-full inline-flex items-center gap-1.5 text-xs font-semibold active:scale-[0.95] transition-all ${
+                          post.appreciatedByParent
+                            ? 'bg-[#FF7300]/12 text-[#C85600]'
+                            : 'bg-[#F4ECDC]/70 text-[#6B655E] hover:text-[#1C1917]'
                         }`}
-                      />
-                      <span className="tabular-nums">{post.appreciations}</span>
-                    </button>
+                      >
+                        <Heart
+                          className={`w-4 h-4 ${
+                            post.appreciatedByParent ? 'fill-[#FF7300] text-[#FF7300]' : ''
+                          }`}
+                        />
+                        <span className="tabular-nums">{post.appreciations}</span>
+                      </button>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))
+                </article>
+              ))}
+            </div>
           )}
         </section>
       </div>
@@ -418,175 +422,179 @@ export function ParentView({ admissionNo, activeTab, onNavigateTab }: ParentView
     ).length;
 
     return (
-      <div className="px-4 pt-5 pb-4 space-y-5">
+      <div className="px-4 lg:px-0 pt-5 lg:pt-2 pb-4 space-y-5">
         <section>
           <p className="text-xs font-medium text-[#6B655E]">
             {student.academicProfile.classSection} · {student.academicProfile.rollNo}
           </p>
-          <h1 className="text-[26px] font-extrabold tracking-tight text-[#1C1917] leading-tight mt-0.5">
+          <h1 className="text-[26px] lg:text-[28px] font-extrabold tracking-tight text-[#1C1917] leading-tight mt-0.5">
             Academics
           </h1>
         </section>
 
-        <section className="bg-white/88 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] overflow-hidden">
-          <div className="p-5 flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="text-xs text-[#6B655E]">
-                Class Teacher · {student.academicProfile.classTeacher}
-              </p>
-              <h2 className="text-lg font-bold tracking-tight text-[#1C1917] mt-0.5">
-                {student.academicProfile.studentName}
-              </h2>
-            </div>
-            <div className="px-3.5 py-2 rounded-2xl bg-[#D3D405] text-[#1C1917] text-right shrink-0">
-              <p className="text-base font-extrabold leading-none tabular-nums">
-                {student.academicProfile.attendancePercent}%
-              </p>
-              <p className="text-[10px] font-bold mt-0.5">Attendance</p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setProfileDetailsOpen((o) => !o)}
-            aria-expanded={profileDetailsOpen}
-            className="w-full px-5 py-3 border-t border-black/[0.05] bg-[#F4ECDC]/45 flex items-center justify-between text-xs font-semibold text-[#1C1917] hover:bg-[#F4ECDC]/75 transition-colors"
-          >
-            <span>Learning Strengths & Exam Schedule</span>
-            <ChevronDown
-              className={`w-4 h-4 text-[#6B655E] transition-transform duration-150 ${
-                profileDetailsOpen ? 'rotate-180 text-[#FF7300]' : ''
-              }`}
-            />
-          </button>
-
-          {profileDetailsOpen && (
-            <div className="px-5 py-4 space-y-3 border-t border-black/[0.05] text-xs bg-white/60">
-              <div>
-                <p className="font-bold text-[#1C1917]">Learning Strengths</p>
-                <p className="text-[#6B655E] leading-relaxed mt-1">
-                  {student.academicProfile.learningStrengths}
-                </p>
-              </div>
-              <div>
-                <p className="font-bold text-[#C85600]">Upcoming Exams</p>
-                <p className="text-[#6B655E] leading-relaxed mt-1">
-                  {student.academicProfile.upcomingExams}
-                </p>
-              </div>
-            </div>
-          )}
-        </section>
-
-        <section className="bg-white/88 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] overflow-hidden">
-          <div className="p-5 flex items-center justify-between gap-3 border-b border-black/[0.05]">
-            <div>
-              <h2 className="text-base font-bold tracking-tight text-[#1C1917]">
-                {student.examResults.examName}
-              </h2>
-              <p className="text-xs text-[#6B655E] mt-0.5">
-                Updated {student.examResults.updatedAt}
-              </p>
-            </div>
-            <div className="inline-flex items-center gap-2">
-              <span className="text-base font-extrabold text-[#1C1917] tabular-nums">
-                {examSummary.percentage}%
-              </span>
-              <span className="px-2.5 py-1 rounded-full bg-[#D3D405] text-[#1C1917] text-xs font-extrabold">
-                {examSummary.grade}
-              </span>
-            </div>
-          </div>
-
-          <div className="divide-y divide-black/[0.05]">
-            {student.examResults.subjects.map((row) => (
-              <div
-                key={row.subject}
-                className="px-5 py-3.5 flex items-start justify-between gap-3"
-              >
+        <div className="space-y-5 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
+          <div className="space-y-5 lg:col-span-7">
+            <section className="bg-white/88 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] overflow-hidden">
+              <div className="p-5 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-[#1C1917]">{row.subject}</p>
-                  {row.remark && (
-                    <p className="text-xs text-[#6B655E] leading-snug mt-0.5">
-                      {row.remark}
+                  <p className="text-xs text-[#6B655E]">
+                    Class Teacher · {student.academicProfile.classTeacher}
+                  </p>
+                  <h2 className="text-lg font-bold tracking-tight text-[#1C1917] mt-0.5">
+                    {student.academicProfile.studentName}
+                  </h2>
+                </div>
+                <div className="px-3.5 py-2 rounded-2xl bg-[#D3D405] text-[#1C1917] text-right shrink-0">
+                  <p className="text-base font-extrabold leading-none tabular-nums">
+                    {student.academicProfile.attendancePercent}%
+                  </p>
+                  <p className="text-[10px] font-bold mt-0.5">Attendance</p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setProfileDetailsOpen((o) => !o)}
+                aria-expanded={profileDetailsOpen}
+                className="w-full px-5 py-3 border-t border-black/[0.05] bg-[#F4ECDC]/45 flex items-center justify-between text-xs font-semibold text-[#1C1917] hover:bg-[#F4ECDC]/75 transition-colors"
+              >
+                <span>Learning Strengths & Exam Schedule</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#6B655E] transition-transform duration-150 ${
+                    profileDetailsOpen ? 'rotate-180 text-[#FF7300]' : ''
+                  }`}
+                />
+              </button>
+
+              {profileDetailsOpen && (
+                <div className="px-5 py-4 space-y-3 border-t border-black/[0.05] text-xs bg-white/60">
+                  <div>
+                    <p className="font-bold text-[#1C1917]">Learning Strengths</p>
+                    <p className="text-[#6B655E] leading-relaxed mt-1">
+                      {student.academicProfile.learningStrengths}
                     </p>
-                  )}
+                  </div>
+                  <div>
+                    <p className="font-bold text-[#C85600]">Upcoming Exams</p>
+                    <p className="text-[#6B655E] leading-relaxed mt-1">
+                      {student.academicProfile.upcomingExams}
+                    </p>
+                  </div>
                 </div>
-                <div className="text-right shrink-0 tabular-nums">
-                  <p className="text-sm font-extrabold text-[#1C1917]">
-                    {row.score}
-                    <span className="text-xs font-normal text-[#6B655E]">/100</span>
+              )}
+            </section>
+
+            <section className="bg-white/88 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] overflow-hidden">
+              <div className="p-5 flex items-center justify-between gap-3 border-b border-black/[0.05]">
+                <div>
+                  <h2 className="text-base font-bold tracking-tight text-[#1C1917]">
+                    {student.examResults.examName}
+                  </h2>
+                  <p className="text-xs text-[#6B655E] mt-0.5">
+                    Updated {student.examResults.updatedAt}
                   </p>
-                  <p className="text-[11px] font-bold text-[#C85600]">
-                    {getIcseGrade(row.score)}
-                  </p>
+                </div>
+                <div className="inline-flex items-center gap-2">
+                  <span className="text-base font-extrabold text-[#1C1917] tabular-nums">
+                    {examSummary.percentage}%
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full bg-[#D3D405] text-[#1C1917] text-xs font-extrabold">
+                    {examSummary.grade}
+                  </span>
                 </div>
               </div>
-            ))}
-          </div>
-        </section>
 
-        <section className="space-y-3">
-          <div className="flex items-baseline justify-between px-1">
-            <h2 className="text-sm font-bold tracking-tight text-[#1C1917]">
-              Pending Homework
-            </h2>
-            <span className="text-xs font-medium text-[#6B655E] tabular-nums">
-              {pendingHwCount} remaining
-            </span>
-          </div>
-
-          <div className="bg-white/88 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] divide-y divide-black/[0.05]">
-            {studentHomework.length === 0 ? (
-              <div className="p-6 text-center text-xs text-[#6B655E]">
-                No homework assigned right now.
-              </div>
-            ) : (
-              studentHomework.map((hw) => {
-                const isDone = Boolean(hw.completedBy?.[admissionNo]);
-                return (
-                  <button
-                    key={hw.id}
-                    type="button"
-                    onClick={() => toggleHomeworkCompleted(hw.id, admissionNo)}
-                    className="w-full p-5 text-left flex items-start gap-3.5 active:scale-[0.99] transition-transform"
+              <div className="divide-y divide-black/[0.05]">
+                {student.examResults.subjects.map((row) => (
+                  <div
+                    key={row.subject}
+                    className="px-5 py-3.5 flex items-start justify-between gap-3"
                   >
-                    <div
-                      className={`w-5 h-5 mt-0.5 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
-                        isDone
-                          ? 'bg-[#FF7300] border-[#FF7300] text-white'
-                          : 'border-black/20 bg-white'
-                      }`}
-                    >
-                      {isDone && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-[#1C1917]">{row.subject}</p>
+                      {row.remark && (
+                        <p className="text-xs text-[#6B655E] leading-snug mt-0.5">
+                          {row.remark}
+                        </p>
+                      )}
                     </div>
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex items-center flex-wrap gap-2 text-xs">
-                        <span className="font-bold text-[#C85600]">{hw.subject}</span>
-                        <span className="text-[#6B655E] tabular-nums">Due {hw.dueDate}</span>
-                        {hw.isNew && !isDone && (
-                          <span className="px-2 py-0.5 rounded-full bg-[#D3D405] text-[#1C1917] text-[10px] font-extrabold">
-                            New
-                          </span>
-                        )}
-                      </div>
-                      <p
-                        className={`text-sm font-bold leading-snug ${
-                          isDone ? 'line-through text-[#6B655E]/60' : 'text-[#1C1917]'
+                    <div className="text-right shrink-0 tabular-nums">
+                      <p className="text-sm font-extrabold text-[#1C1917]">
+                        {row.score}
+                        <span className="text-xs font-normal text-[#6B655E]">/100</span>
+                      </p>
+                      <p className="text-[11px] font-bold text-[#C85600]">
+                        {getIcseGrade(row.score)}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+
+          <section className="space-y-3 lg:col-span-5">
+            <div className="flex items-baseline justify-between px-1">
+              <h2 className="text-sm font-bold tracking-tight text-[#1C1917]">
+                Pending Homework
+              </h2>
+              <span className="text-xs font-medium text-[#6B655E] tabular-nums">
+                {pendingHwCount} remaining
+              </span>
+            </div>
+
+            <div className="bg-white/88 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] divide-y divide-black/[0.05]">
+              {studentHomework.length === 0 ? (
+                <div className="p-6 text-center text-xs text-[#6B655E]">
+                  No homework assigned right now.
+                </div>
+              ) : (
+                studentHomework.map((hw) => {
+                  const isDone = Boolean(hw.completedBy?.[admissionNo]);
+                  return (
+                    <button
+                      key={hw.id}
+                      type="button"
+                      onClick={() => toggleHomeworkCompleted(hw.id, admissionNo)}
+                      className="w-full p-5 text-left flex items-start gap-3.5 active:scale-[0.99] transition-transform"
+                    >
+                      <div
+                        className={`w-5 h-5 mt-0.5 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
+                          isDone
+                            ? 'bg-[#FF7300] border-[#FF7300] text-white'
+                            : 'border-black/20 bg-white'
                         }`}
                       >
-                        {hw.title}
-                      </p>
-                      <p className="text-xs text-[#6B655E] leading-relaxed">
-                        {hw.instructions}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })
-            )}
-          </div>
-        </section>
+                        {isDone && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
+                      </div>
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex items-center flex-wrap gap-2 text-xs">
+                          <span className="font-bold text-[#C85600]">{hw.subject}</span>
+                          <span className="text-[#6B655E] tabular-nums">Due {hw.dueDate}</span>
+                          {hw.isNew && !isDone && (
+                            <span className="px-2 py-0.5 rounded-full bg-[#D3D405] text-[#1C1917] text-[10px] font-extrabold">
+                              New
+                            </span>
+                          )}
+                        </div>
+                        <p
+                          className={`text-sm font-bold leading-snug ${
+                            isDone ? 'line-through text-[#6B655E]/60' : 'text-[#1C1917]'
+                          }`}
+                        >
+                          {hw.title}
+                        </p>
+                        <p className="text-xs text-[#6B655E] leading-relaxed">
+                          {hw.instructions}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })
+              )}
+            </div>
+          </section>
+        </div>
       </div>
     );
   }
@@ -601,20 +609,20 @@ export function ParentView({ admissionNo, activeTab, onNavigateTab }: ParentView
       (state.vanTracker.delayAlertActive ? state.vanTracker.delayMinutes : 0);
 
     return (
-      <div className="px-4 pt-5 pb-4 space-y-5">
-        <section className="space-y-3">
+      <div className="px-4 lg:px-0 pt-5 lg:pt-2 pb-4 space-y-5">
+        <section className="space-y-3 lg:flex lg:items-end lg:justify-between lg:gap-4 lg:space-y-0">
           <div>
             <p className="text-xs font-medium text-[#6B655E]">
               {student.name} · Pungambadi Campus Routes
             </p>
-            <h1 className="text-[26px] font-extrabold tracking-tight text-[#1C1917] leading-tight mt-0.5">
+            <h1 className="text-[26px] lg:text-[28px] font-extrabold tracking-tight text-[#1C1917] leading-tight mt-0.5">
               Van Safety Tracker
             </h1>
           </div>
 
           <div
             aria-label="Select school van route"
-            className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
+            className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0"
           >
             {VAN_ROUTES.map((route) => {
               const isSelected = route.id === activeRoute.id;
@@ -659,195 +667,219 @@ export function ParentView({ admissionNo, activeTab, onNavigateTab }: ParentView
           )}
         </AnimatePresence>
 
-        <section className="bg-white/90 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_12px_32px_-12px_rgba(28,25,23,0.12)] p-4.5 space-y-4">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-2xl bg-[#1C1917] text-[#D3D405] flex items-center justify-center shrink-0">
-                <Bus className="w-4.5 h-4.5" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs font-semibold text-[#6B655E] truncate">
-                  {activeRoute.vanNumber} · {activeRoute.name}
-                </p>
-                <h2 className="text-base font-bold tracking-tight text-[#1C1917] leading-tight">
-                  {arrived ? 'Checked In at Campus' : 'Moving Toward Pungambadi'}
-                </h2>
-              </div>
-            </div>
-            <span className="px-3 py-1.5 rounded-full bg-[#D3D405] text-[#1C1917] text-xs font-extrabold tabular-nums whitespace-nowrap shrink-0">
-              {arrived ? 'Arrived' : `${liveEtaMins} mins away`}
-            </span>
-          </div>
-
-          <LiveVanMap
-            route={activeRoute}
-            arrivedAtCampus={arrived}
-            delayAlertActive={state.vanTracker.delayAlertActive}
-            delayMinutes={state.vanTracker.delayMinutes}
-            heightClass="h-[290px]"
-          />
-
-          <div className="bg-[#F4ECDC]/65 rounded-2xl p-3.5 border border-black/[0.04]">
-            <div className="space-y-2">
-              {activeRoute.stops.map((stop, idx) => {
-                const isCompleted =
-                  idx < activeStopIndex || (arrived && idx === totalStops - 1);
-                const isCurrent = idx === activeStopIndex && !arrived;
-                return (
-                  <div
-                    key={stop.name}
-                    className="flex items-center justify-between gap-2 text-xs"
-                  >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <MapPin
-                        className={`w-3.5 h-3.5 shrink-0 ${
-                          isCurrent
-                            ? 'text-[#FF7300]'
-                            : isCompleted
-                            ? 'text-[#1C1917]'
-                            : 'text-[#6B655E]/50'
-                        }`}
-                      />
-                      <span
-                        className={`truncate ${
-                          isCurrent
-                            ? 'font-bold text-[#1C1917]'
-                            : isCompleted
-                            ? 'font-medium text-[#1C1917]/80'
-                            : 'text-[#6B655E]'
-                        }`}
-                      >
-                        {stop.name}
-                      </span>
-                    </div>
-                    <span className="text-[11px] font-medium text-[#6B655E] tabular-nums shrink-0">
-                      {stop.etaTime}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="pt-2 border-t border-black/[0.05] flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="text-xs font-bold text-[#1C1917] truncate">
-                {activeRoute.driverName}
-              </p>
-              <p className="text-[11px] text-[#6B655E] truncate mt-0.5">
-                Attendant · {activeRoute.attendantName}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() =>
-                showToast(`Calling ${activeRoute.driverName} (${activeRoute.driverPhone})`)
-              }
-              className="min-h-[40px] px-4 rounded-full bg-[#1C1917] hover:bg-[#292524] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 active:scale-[0.96] transition-all"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#D3D405]" />
-              <span>Call</span>
-            </button>
-          </div>
-        </section>
-
-        <section className="space-y-3">
-          <div className="flex items-baseline justify-between px-1">
-            <h2 className="text-sm font-bold tracking-tight text-[#1C1917]">
-              QR / NFC Boarding Log
-            </h2>
-            <span className="text-xs text-[#6B655E] tabular-nums">
-              {state.vanTracker.alerts.length} events
-            </span>
-          </div>
-
-          <div className="bg-white/88 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] divide-y divide-black/[0.05]">
-            {state.vanTracker.alerts.map((ev) => {
-              const Icon =
-                ev.kind === 'gate'
-                  ? CheckCircle2
-                  : ev.kind === 'delay'
-                  ? AlertTriangle
-                  : QrCode;
-              const iconTone =
-                ev.kind === 'delay'
-                  ? 'bg-[#FF7300]/15 text-[#C85600]'
-                  : ev.kind === 'gate'
-                  ? 'bg-[#D3D405]/50 text-[#1C1917]'
-                  : 'bg-[#1C1917]/8 text-[#1C1917]';
-
-              return (
-                <div key={ev.id} className="p-4 flex items-start gap-3">
-                  <div
-                    className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${iconTone}`}
-                  >
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#1C1917] tabular-nums">
-                      {ev.time}
-                    </p>
-                    <p className="text-[13px] text-[#6B655E] leading-snug mt-0.5">
-                      {ev.message}
-                    </p>
-                  </div>
+        {/* Responsive 12-Col Split: Leaflet Map on Left (lg:col-span-7), ETA HUD + Stop Timeline + QR Alerts on Right (lg:col-span-5) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:items-start">
+          <section className="lg:col-span-7 lg:sticky lg:top-4 bg-white/90 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_12px_32px_-12px_rgba(28,25,23,0.12)] p-4.5 space-y-4">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#1C1917] text-[#D3D405] flex items-center justify-center shrink-0">
+                  <Bus className="w-4.5 h-4.5" />
                 </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <section className="bg-white/80 backdrop-blur-md rounded-3xl border border-black/[0.05] overflow-hidden">
-          <button
-            type="button"
-            onClick={() => setVanDemoOpen((open) => !open)}
-            aria-expanded={vanDemoOpen}
-            className="w-full min-h-[52px] px-5 py-3.5 flex items-center justify-between gap-2 text-left active:scale-[0.99] transition-transform"
-          >
-            <div className="flex items-center gap-2 text-xs font-bold text-[#1C1917]">
-              <SlidersHorizontal className="w-4 h-4 text-[#FF7300]" />
-              <span>Simulate Live Van Events (For Demo)</span>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-[#6B655E] truncate">
+                    {activeRoute.vanNumber} · {activeRoute.name}
+                  </p>
+                  <h2 className="text-base font-bold tracking-tight text-[#1C1917] leading-tight">
+                    {arrived ? 'Checked In at Campus' : 'Moving Toward Pungambadi'}
+                  </h2>
+                </div>
+              </div>
+              <span className="px-3 py-1.5 rounded-full bg-[#D3D405] text-[#1C1917] text-xs font-extrabold tabular-nums whitespace-nowrap shrink-0">
+                {arrived ? 'Arrived' : `${liveEtaMins} mins away`}
+              </span>
             </div>
-            <ChevronDown
-              className={`w-4 h-4 text-[#6B655E] transition-transform duration-150 ${
-                vanDemoOpen ? 'rotate-180 text-[#FF7300]' : ''
-              }`}
+
+            <LiveVanMap
+              route={activeRoute}
+              arrivedAtCampus={arrived}
+              delayAlertActive={state.vanTracker.delayAlertActive}
+              delayMinutes={state.vanTracker.delayMinutes}
+              heightClass="h-[290px] lg:h-[460px]"
             />
-          </button>
 
-          {vanDemoOpen && (
-            <div className="px-5 pb-5 pt-2 border-t border-black/[0.05] space-y-2.5">
+            <div className="pt-2 border-t border-black/[0.05] flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-[#1C1917] truncate">
+                  {activeRoute.driverName}
+                </p>
+                <p className="text-[11px] text-[#6B655E] truncate mt-0.5">
+                  Attendant · {activeRoute.attendantName}
+                </p>
+              </div>
               <button
                 type="button"
-                onClick={simulateQrBoardingScan}
-                className="w-full min-h-[44px] px-4 rounded-2xl bg-[#FF7300] hover:bg-[#E66700] text-white text-xs font-bold flex items-center justify-center gap-2 active:scale-[0.97] transition-all"
+                onClick={() =>
+                  showToast(`Calling ${activeRoute.driverName} (${activeRoute.driverPhone})`)
+                }
+                className="min-h-[40px] px-4 rounded-full bg-[#1C1917] hover:bg-[#292524] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 active:scale-[0.96] transition-all"
               >
-                <QrCode className="w-4 h-4" />
-                <span>Simulate QR Boarding Scan</span>
-              </button>
-              <button
-                type="button"
-                onClick={simulateCampusGateCheckIn}
-                className="w-full min-h-[44px] px-4 rounded-2xl bg-[#1C1917] hover:bg-[#292524] text-white text-xs font-bold flex items-center justify-center gap-2 active:scale-[0.97] transition-all"
-              >
-                <CheckCircle2 className="w-4 h-4 text-[#D3D405]" />
-                <span>Simulate Campus Gate Check-In</span>
-              </button>
-              <button
-                type="button"
-                onClick={toggleVanDelayAlert}
-                className="w-full min-h-[44px] px-4 rounded-2xl bg-[#D3D405] hover:bg-[#C6C704] text-[#1C1917] text-xs font-extrabold flex items-center justify-center gap-2 active:scale-[0.97] transition-all"
-              >
-                <AlertTriangle className="w-4 h-4" />
-                <span>
-                  {state.vanTracker.delayAlertActive
-                    ? 'Dismiss Delay Alert'
-                    : 'Trigger Delay Alert (+8 mins)'}
-                </span>
+                <Phone className="w-3.5 h-3.5 text-[#D3D405]" />
+                <span>Call</span>
               </button>
             </div>
-          )}
-        </section>
+          </section>
+
+          <div className="lg:col-span-5 space-y-5">
+            {/* Live ETA HUD & Stop Timeline */}
+            <section className="bg-white/90 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] p-4.5 space-y-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <p className="text-[11px] font-bold text-[#C85600] uppercase tracking-wider">
+                    Live Corridor HUD
+                  </p>
+                  <h2 className="text-sm font-bold text-[#1C1917]">
+                    Route Stops & ETA
+                  </h2>
+                </div>
+                <span className="px-2.5 py-1 rounded-full bg-[#1C1917] text-[#D3D405] text-[11px] font-extrabold tabular-nums">
+                  {arrived ? 'Campus Gate' : `ETA ${liveEtaMins}m`}
+                </span>
+              </div>
+
+              <div className="bg-[#F4ECDC]/65 rounded-2xl p-3.5 border border-black/[0.04]">
+                <div className="space-y-2.5">
+                  {activeRoute.stops.map((stop, idx) => {
+                    const isCompleted =
+                      idx < activeStopIndex || (arrived && idx === totalStops - 1);
+                    const isCurrent = idx === activeStopIndex && !arrived;
+                    return (
+                      <div
+                        key={stop.name}
+                        className="flex items-center justify-between gap-2 text-xs"
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <MapPin
+                            className={`w-3.5 h-3.5 shrink-0 ${
+                              isCurrent
+                                ? 'text-[#FF7300]'
+                                : isCompleted
+                                ? 'text-[#1C1917]'
+                                : 'text-[#6B655E]/50'
+                            }`}
+                          />
+                          <span
+                            className={`truncate ${
+                              isCurrent
+                                ? 'font-bold text-[#1C1917]'
+                                : isCompleted
+                                ? 'font-medium text-[#1C1917]/80'
+                                : 'text-[#6B655E]'
+                            }`}
+                          >
+                            {stop.name}
+                          </span>
+                        </div>
+                        <span className="text-[11px] font-medium text-[#6B655E] tabular-nums shrink-0">
+                          {stop.etaTime}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+
+            {/* QR / NFC Boarding Log */}
+            <section className="space-y-3">
+              <div className="flex items-baseline justify-between px-1">
+                <h2 className="text-sm font-bold tracking-tight text-[#1C1917]">
+                  QR / NFC Boarding Log
+                </h2>
+                <span className="text-xs text-[#6B655E] tabular-nums">
+                  {state.vanTracker.alerts.length} events
+                </span>
+              </div>
+
+              <div className="bg-white/88 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] divide-y divide-black/[0.05]">
+                {state.vanTracker.alerts.map((ev) => {
+                  const Icon =
+                    ev.kind === 'gate'
+                      ? CheckCircle2
+                      : ev.kind === 'delay'
+                      ? AlertTriangle
+                      : QrCode;
+                  const iconTone =
+                    ev.kind === 'delay'
+                      ? 'bg-[#FF7300]/15 text-[#C85600]'
+                      : ev.kind === 'gate'
+                      ? 'bg-[#D3D405]/50 text-[#1C1917]'
+                      : 'bg-[#1C1917]/8 text-[#1C1917]';
+
+                  return (
+                    <div key={ev.id} className="p-4 flex items-start gap-3">
+                      <div
+                        className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${iconTone}`}
+                      >
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-[#1C1917] tabular-nums">
+                          {ev.time}
+                        </p>
+                        <p className="text-[13px] text-[#6B655E] leading-snug mt-0.5">
+                          {ev.message}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* Demo Simulator */}
+            <section className="bg-white/80 backdrop-blur-md rounded-3xl border border-black/[0.05] overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setVanDemoOpen((open) => !open)}
+                aria-expanded={vanDemoOpen}
+                className="w-full min-h-[52px] px-5 py-3.5 flex items-center justify-between gap-2 text-left active:scale-[0.99] transition-transform"
+              >
+                <div className="flex items-center gap-2 text-xs font-bold text-[#1C1917]">
+                  <SlidersHorizontal className="w-4 h-4 text-[#FF7300]" />
+                  <span>Simulate Live Van Events (For Demo)</span>
+                </div>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#6B655E] transition-transform duration-150 ${
+                    vanDemoOpen ? 'rotate-180 text-[#FF7300]' : ''
+                  }`}
+                />
+              </button>
+
+              {vanDemoOpen && (
+                <div className="px-5 pb-5 pt-2 border-t border-black/[0.05] space-y-2.5">
+                  <button
+                    type="button"
+                    onClick={simulateQrBoardingScan}
+                    className="w-full min-h-[44px] px-4 rounded-2xl bg-[#FF7300] hover:bg-[#E66700] text-white text-xs font-bold flex items-center justify-center gap-2 active:scale-[0.97] transition-all"
+                  >
+                    <QrCode className="w-4 h-4" />
+                    <span>Simulate QR Boarding Scan</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={simulateCampusGateCheckIn}
+                    className="w-full min-h-[44px] px-4 rounded-2xl bg-[#1C1917] hover:bg-[#292524] text-white text-xs font-bold flex items-center justify-center gap-2 active:scale-[0.97] transition-all"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[#D3D405]" />
+                    <span>Simulate Campus Gate Check-In</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleVanDelayAlert}
+                    className="w-full min-h-[44px] px-4 rounded-2xl bg-[#D3D405] hover:bg-[#C6C704] text-[#1C1917] text-xs font-extrabold flex items-center justify-center gap-2 active:scale-[0.97] transition-all"
+                  >
+                    <AlertTriangle className="w-4 h-4" />
+                    <span>
+                      {state.vanTracker.delayAlertActive
+                        ? 'Dismiss Delay Alert'
+                        : 'Trigger Delay Alert (+8 mins)'}
+                    </span>
+                  </button>
+                </div>
+              )}
+            </section>
+          </div>
+        </div>
       </div>
     );
   }
@@ -855,13 +887,13 @@ export function ParentView({ admissionNo, activeTab, onNavigateTab }: ParentView
   // TAB 3 (HOSTELLER ONLY): PASSES (Gate Pass & Call Scheduler)
   if (activeTab === 'passes' && isHosteller) {
     return (
-      <div className="px-4 pt-5 pb-4 space-y-5">
+      <div className="px-4 lg:px-0 pt-5 lg:pt-2 pb-4 space-y-5">
         <section className="flex items-end justify-between gap-3">
           <div>
             <p className="text-xs font-medium text-[#6B655E]">
               {student.name} · {student.house}
             </p>
-            <h1 className="text-[26px] font-extrabold tracking-tight text-[#1C1917] leading-tight mt-0.5">
+            <h1 className="text-[26px] lg:text-[28px] font-extrabold tracking-tight text-[#1C1917] leading-tight mt-0.5">
               Gate & Calls
             </h1>
           </div>
@@ -875,7 +907,7 @@ export function ParentView({ admissionNo, activeTab, onNavigateTab }: ParentView
           </button>
         </section>
 
-        <section className="space-y-4">
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {studentRequests.map((req) => {
             const isApproved = req.status === 'Approved';
             const isPending = req.status === 'Pending';
@@ -947,14 +979,14 @@ export function ParentView({ admissionNo, activeTab, onNavigateTab }: ParentView
               onClick={(e) => {
                 if (e.target === e.currentTarget) setSheetOpen(false);
               }}
-              className="fixed inset-0 md:absolute z-50 bg-[#1C1917]/45 backdrop-blur-[3px] flex items-end justify-center"
+              className="fixed inset-0 md:absolute lg:fixed z-50 bg-[#1C1917]/45 backdrop-blur-[3px] flex items-end lg:items-center justify-center lg:p-6"
             >
               <motion.div
                 initial={{ y: '100%' }}
                 animate={{ y: 0 }}
                 exit={{ y: '100%' }}
                 transition={{ type: 'spring', damping: 30, stiffness: 330 }}
-                className="w-full max-w-[430px] bg-[#F4ECDC] rounded-t-[30px] border-t border-black/10 max-h-[88%] flex flex-col overflow-hidden"
+                className="w-full max-w-[430px] lg:max-w-lg bg-[#F4ECDC] rounded-t-[30px] lg:rounded-3xl border-t lg:border border-black/10 max-h-[88%] flex flex-col overflow-hidden shadow-2xl"
               >
                 <div className="pt-3 pb-3 px-5 flex items-center justify-between border-b border-black/[0.06]">
                   <div>
@@ -1089,213 +1121,217 @@ export function ParentView({ admissionNo, activeTab, onNavigateTab }: ParentView
   const archeryStats = student.archeryStats;
 
   return (
-    <div className="px-4 pt-5 pb-4 space-y-5">
-      <section className="relative overflow-hidden bg-[#1C1917] text-white rounded-3xl p-5 shadow-[0_16px_38px_-12px_rgba(28,25,23,0.4)]">
-        <div
-          aria-hidden="true"
-          className="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-[#FF7300]/20 blur-2xl pointer-events-none"
-        />
-        <div className="relative z-10 flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            {student.photoDataUrl && (
-              <div className="w-12 h-12 rounded-2xl overflow-hidden border-2 border-[#D3D405]/70 shrink-0">
-                <img
-                  src={student.photoDataUrl}
-                  alt={student.name}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            )}
-            <div className="min-w-0">
-              <p className="text-xs text-white/65 truncate">
-                {isHosteller ? `${student.house}` : `Day Scholar · ${activeRoute.vanNumber}`} ·{' '}
-                {student.admissionNo}
-              </p>
-              <h1 className="text-[24px] font-extrabold tracking-tight leading-tight mt-0.5 truncate">
-                {student.name}
-              </h1>
-              <p className="text-xs text-white/75 mt-0.5 truncate">
-                {student.academicProfile.classSection}
-              </p>
-            </div>
-          </div>
-          <span className="px-3 py-1 rounded-full bg-[#D3D405] text-[#1C1917] text-[11px] font-extrabold shrink-0">
-            {isHosteller ? studentRollStatus : activeRoute.name}
-          </span>
-        </div>
-
-        <div className="relative z-10 mt-5 pt-4 border-t border-white/10 grid grid-cols-3 gap-3">
-          <div>
-            <p className="text-lg font-extrabold text-[#D3D405] tabular-nums leading-none">
-              {student.screenFreeDays}d
-            </p>
-            <p className="text-[11px] text-white/65 mt-1">Screen-free</p>
-          </div>
-          <div>
-            <p className="text-lg font-extrabold text-white tabular-nums leading-none">
-              {student.academicProfile.attendancePercent}%
-            </p>
-            <p className="text-[11px] text-white/65 mt-1">Attendance</p>
-          </div>
-          <div>
-            <p className="text-lg font-extrabold text-[#FF7300] tabular-nums leading-none">
-              {examSummary.grade}
-            </p>
-            <p className="text-[11px] text-white/65 mt-1">ICSE Grade</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white/90 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] p-5 space-y-4">
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <h2 className="text-base font-bold tracking-tight text-[#1C1917]">
-              Body, Mind & Soul
-            </h2>
-            <p className="text-xs text-[#6B655E]">Holistic Gurukula growth index</p>
-          </div>
-          <Sparkles className="w-4.5 h-4.5 text-[#FF7300]" />
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 pt-1">
-          <HolisticRadialRing
-            label="Body"
-            subtitle="Yoga & Archery"
-            value={student.bodyScore}
-            strokeColor="#FF7300"
-            glowColor="rgba(255, 115, 0, 0.35)"
+    <div className="px-4 lg:px-0 pt-5 lg:pt-2 pb-4 space-y-5 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
+      <div className="space-y-5 lg:col-span-5">
+        <section className="relative overflow-hidden bg-[#1C1917] text-white rounded-3xl p-5 shadow-[0_16px_38px_-12px_rgba(28,25,23,0.4)]">
+          <div
+            aria-hidden="true"
+            className="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-[#FF7300]/20 blur-2xl pointer-events-none"
           />
-          <HolisticRadialRing
-            label="Mind"
-            subtitle="ICSE & Physics"
-            value={mindScore}
-            strokeColor="#D3D405"
-            glowColor="rgba(211, 212, 5, 0.45)"
-          />
-          <HolisticRadialRing
-            label="Soul"
-            subtitle="Seva & Calm"
-            value={student.soulScore}
-            strokeColor="#FF7300"
-            glowColor="rgba(255, 115, 0, 0.35)"
-          />
-        </div>
-
-        {/* Live Physics Archery Lab Progress Strip */}
-        <div className="pt-3.5 border-t border-black/[0.05] flex items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-[#1C1917] text-[#D3D405] flex items-center justify-center shrink-0">
-              <Target className="w-4 h-4" />
-            </div>
-            <div className="min-w-0">
-              <p className="font-bold text-[#1C1917] truncate">
-                Physics Archery Lab · #{houseRank} {houseName}
-              </p>
-              <p className="text-[11px] text-[#6B655E] tabular-nums">
-                High Score {archeryStats?.highScore ?? 0} pts ·{' '}
-                {(archeryStats?.completedWorlds.length ?? 0)}/{GRAVITY_WORLDS.length} worlds
-              </p>
-            </div>
-          </div>
-          {archeryStats?.bestAccuracy ? (
-            <span className="px-2.5 py-1 rounded-full bg-[#F4ECDC] text-[#1C1917] text-[10.5px] font-extrabold tabular-nums shrink-0">
-              {archeryStats.bestAccuracy}% acc
-            </span>
-          ) : null}
-        </div>
-      </section>
-
-      {isHosteller && student.dailyWardenNote && (
-        <section className="bg-white/88 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] p-5 space-y-2.5">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-bold text-[#1C1917]">Houseparent Note</h2>
-            <span className="text-xs text-[#6B655E] tabular-nums">
-              {student.dailyWardenNoteUpdated}
-            </span>
-          </div>
-          <p className="text-[13.5px] text-[#6B655E] leading-relaxed">
-            {student.dailyWardenNote}
-          </p>
-          <p className="text-xs font-semibold text-[#1C1917] pt-1">
-            {student.houseparent} · {student.house}
-          </p>
-        </section>
-      )}
-
-      {/* Earned Badges */}
-      <section className="space-y-3">
-        <div className="flex items-center gap-2 px-1">
-          <Award className="w-4 h-4 text-[#FF7300]" />
-          <h2 className="text-sm font-bold tracking-tight text-[#1C1917]">
-            Gurukul Badges
-          </h2>
-        </div>
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-          {student.badges.map((b) => {
-            const isPhysicsArcher = b.title === 'Physics Archer';
-            return (
-              <div
-                key={b.title}
-                className={`px-3.5 py-2 rounded-2xl shrink-0 flex items-center gap-2 ${
-                  isPhysicsArcher
-                    ? 'bg-[#D3D405] border border-[#1C1917]/10 shadow-[0_6px_20px_-6px_rgba(211,212,5,0.75)]'
-                    : 'bg-white/90 border border-black/[0.05]'
-                }`}
-              >
-                <span
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
-                    isPhysicsArcher
-                      ? 'bg-[#1C1917] text-[#D3D405]'
-                      : 'bg-[#D3D405] text-[#1C1917]'
-                  }`}
-                >
-                  {b.category}
-                </span>
-                <span className="text-xs font-extrabold text-[#1C1917]">
-                  {b.title}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="bg-white/88 backdrop-blur-md rounded-3xl border border-black/[0.05] overflow-hidden">
-        <button
-          type="button"
-          onClick={() => setMentorsExpanded((prev) => !prev)}
-          aria-expanded={mentorsExpanded}
-          className="w-full p-5 flex items-center justify-between gap-3 text-left active:scale-[0.99] transition-transform"
-        >
-          <div>
-            <h2 className="text-sm font-bold text-[#1C1917]">Weekly Mentor Notes</h2>
-            <p className="text-xs text-[#6B655E] mt-0.5">
-              {student.weeklyHighlights.length} recent observations
-            </p>
-          </div>
-          <ChevronDown
-            className={`w-5 h-5 text-[#6B655E] transition-transform duration-150 ${
-              mentorsExpanded ? 'rotate-180 text-[#FF7300]' : ''
-            }`}
-          />
-        </button>
-
-        {mentorsExpanded && (
-          <div className="border-t border-black/[0.05] divide-y divide-black/[0.05]">
-            {student.weeklyHighlights.map((item) => (
-              <div key={item.id} className="px-5 py-4">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-xs font-bold text-[#C85600]">{item.area}</h3>
-                  <span className="text-[11px] text-[#6B655E]">{item.mentor}</span>
+          <div className="relative z-10 flex items-start justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              {student.photoDataUrl && (
+                <div className="w-12 h-12 rounded-2xl overflow-hidden border-2 border-[#D3D405]/70 shrink-0">
+                  <img
+                    src={student.photoDataUrl}
+                    alt={student.name}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-                <p className="text-xs text-[#6B655E] leading-relaxed mt-1">
-                  {item.detail}
+              )}
+              <div className="min-w-0">
+                <p className="text-xs text-white/65 truncate">
+                  {isHosteller ? `${student.house}` : `Day Scholar · ${activeRoute.vanNumber}`} ·{' '}
+                  {student.admissionNo}
+                </p>
+                <h1 className="text-[24px] font-extrabold tracking-tight leading-tight mt-0.5 truncate">
+                  {student.name}
+                </h1>
+                <p className="text-xs text-white/75 mt-0.5 truncate">
+                  {student.academicProfile.classSection}
                 </p>
               </div>
-            ))}
+            </div>
+            <span className="px-3 py-1 rounded-full bg-[#D3D405] text-[#1C1917] text-[11px] font-extrabold shrink-0">
+              {isHosteller ? studentRollStatus : activeRoute.name}
+            </span>
           </div>
+
+          <div className="relative z-10 mt-5 pt-4 border-t border-white/10 grid grid-cols-3 gap-3">
+            <div>
+              <p className="text-lg font-extrabold text-[#D3D405] tabular-nums leading-none">
+                {student.screenFreeDays}d
+              </p>
+              <p className="text-[11px] text-white/65 mt-1">Screen-free</p>
+            </div>
+            <div>
+              <p className="text-lg font-extrabold text-white tabular-nums leading-none">
+                {student.academicProfile.attendancePercent}%
+              </p>
+              <p className="text-[11px] text-white/65 mt-1">Attendance</p>
+            </div>
+            <div>
+              <p className="text-lg font-extrabold text-[#FF7300] tabular-nums leading-none">
+                {examSummary.grade}
+              </p>
+              <p className="text-[11px] text-white/65 mt-1">ICSE Grade</p>
+            </div>
+          </div>
+        </section>
+
+        {isHosteller && student.dailyWardenNote && (
+          <section className="bg-white/88 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] p-5 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-[#1C1917]">Houseparent Note</h2>
+              <span className="text-xs text-[#6B655E] tabular-nums">
+                {student.dailyWardenNoteUpdated}
+              </span>
+            </div>
+            <p className="text-[13.5px] text-[#6B655E] leading-relaxed">
+              {student.dailyWardenNote}
+            </p>
+            <p className="text-xs font-semibold text-[#1C1917] pt-1">
+              {student.houseparent} · {student.house}
+            </p>
+          </section>
         )}
-      </section>
+      </div>
+
+      <div className="space-y-5 lg:col-span-7">
+        <section className="bg-white/90 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] p-5 space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-bold tracking-tight text-[#1C1917]">
+                Body, Mind & Soul
+              </h2>
+              <p className="text-xs text-[#6B655E]">Holistic Gurukula growth index</p>
+            </div>
+            <Sparkles className="w-4.5 h-4.5 text-[#FF7300]" />
+          </div>
+
+          <div className="grid grid-cols-3 gap-2 pt-1">
+            <HolisticRadialRing
+              label="Body"
+              subtitle="Yoga & Archery"
+              value={student.bodyScore}
+              strokeColor="#FF7300"
+              glowColor="rgba(255, 115, 0, 0.35)"
+            />
+            <HolisticRadialRing
+              label="Mind"
+              subtitle="ICSE & Physics"
+              value={mindScore}
+              strokeColor="#D3D405"
+              glowColor="rgba(211, 212, 5, 0.45)"
+            />
+            <HolisticRadialRing
+              label="Soul"
+              subtitle="Seva & Calm"
+              value={student.soulScore}
+              strokeColor="#FF7300"
+              glowColor="rgba(255, 115, 0, 0.35)"
+            />
+          </div>
+
+          {/* Live Physics Archery Lab Progress Strip */}
+          <div className="pt-3.5 border-t border-black/[0.05] flex items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="w-8 h-8 rounded-xl bg-[#1C1917] text-[#D3D405] flex items-center justify-center shrink-0">
+                <Target className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <p className="font-bold text-[#1C1917] truncate">
+                  Physics Archery Lab · #{houseRank} {houseName}
+                </p>
+                <p className="text-[11px] text-[#6B655E] tabular-nums">
+                  High Score {archeryStats?.highScore ?? 0} pts ·{' '}
+                  {(archeryStats?.completedWorlds.length ?? 0)}/{GRAVITY_WORLDS.length} worlds
+                </p>
+              </div>
+            </div>
+            {archeryStats?.bestAccuracy ? (
+              <span className="px-2.5 py-1 rounded-full bg-[#F4ECDC] text-[#1C1917] text-[10.5px] font-extrabold tabular-nums shrink-0">
+                {archeryStats.bestAccuracy}% acc
+              </span>
+            ) : null}
+          </div>
+        </section>
+
+        {/* Earned Badges */}
+        <section className="space-y-3">
+          <div className="flex items-center gap-2 px-1">
+            <Award className="w-4 h-4 text-[#FF7300]" />
+            <h2 className="text-sm font-bold tracking-tight text-[#1C1917]">
+              Gurukul Badges
+            </h2>
+          </div>
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar lg:flex-wrap lg:overflow-visible pb-0.5">
+            {student.badges.map((b) => {
+              const isPhysicsArcher = b.title === 'Physics Archer';
+              return (
+                <div
+                  key={b.title}
+                  className={`px-3.5 py-2 rounded-2xl shrink-0 flex items-center gap-2 ${
+                    isPhysicsArcher
+                      ? 'bg-[#D3D405] border border-[#1C1917]/10 shadow-[0_6px_20px_-6px_rgba(211,212,5,0.75)]'
+                      : 'bg-white/90 border border-black/[0.05]'
+                  }`}
+                >
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                      isPhysicsArcher
+                        ? 'bg-[#1C1917] text-[#D3D405]'
+                        : 'bg-[#D3D405] text-[#1C1917]'
+                    }`}
+                  >
+                    {b.category}
+                  </span>
+                  <span className="text-xs font-extrabold text-[#1C1917]">
+                    {b.title}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="bg-white/88 backdrop-blur-md rounded-3xl border border-black/[0.05] overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setMentorsExpanded((prev) => !prev)}
+            aria-expanded={mentorsExpanded}
+            className="w-full p-5 flex items-center justify-between gap-3 text-left active:scale-[0.99] transition-transform"
+          >
+            <div>
+              <h2 className="text-sm font-bold text-[#1C1917]">Weekly Mentor Notes</h2>
+              <p className="text-xs text-[#6B655E] mt-0.5">
+                {student.weeklyHighlights.length} recent observations
+              </p>
+            </div>
+            <ChevronDown
+              className={`w-5 h-5 text-[#6B655E] transition-transform duration-150 ${
+                mentorsExpanded ? 'rotate-180 text-[#FF7300]' : ''
+              }`}
+            />
+          </button>
+
+          {mentorsExpanded && (
+            <div className="border-t border-black/[0.05] divide-y divide-black/[0.05]">
+              {student.weeklyHighlights.map((item) => (
+                <div key={item.id} className="px-5 py-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-xs font-bold text-[#C85600]">{item.area}</h3>
+                    <span className="text-[11px] text-[#6B655E]">{item.mentor}</span>
+                  </div>
+                  <p className="text-xs text-[#6B655E] leading-relaxed mt-1">
+                    {item.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

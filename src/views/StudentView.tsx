@@ -223,106 +223,45 @@ export function StudentView({
       : `Day Scholar • ${assignedRoute.name} ${assignedRoute.vanNumber}`;
 
     return (
-      <div className="px-4 pt-5 pb-4 space-y-5">
-        {/* Student Greeting Hero Card */}
-        <section className="relative overflow-hidden bg-[#1C1917] text-white rounded-3xl p-5 shadow-[0_16px_38px_-12px_rgba(28,25,23,0.4)]">
-          <div
-            aria-hidden="true"
-            className="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-[#FF7300]/25 blur-2xl pointer-events-none"
-          />
-          <div className="relative z-10 flex items-center justify-between gap-3">
-            <div className="space-y-3 min-w-0">
-              <span className="inline-flex px-3 py-1 rounded-full bg-[#D3D405] text-[#1C1917] text-[11px] font-extrabold">
-                {statusPillLabel}
-              </span>
-              <div>
-                <h1 className="text-[25px] font-extrabold tracking-tight leading-tight truncate">
-                  Vanakkam, {student.name}
-                </h1>
-                <p className="text-xs text-white/70 mt-1 tabular-nums">
-                  {student.admissionNo} · {student.academicProfile.classSection}
-                </p>
-              </div>
-            </div>
-            {student.photoDataUrl && (
-              <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 border-[#D3D405]/70 shadow-lg shrink-0">
-                <img
-                  src={student.photoDataUrl}
-                  alt={student.name}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* Play & Learn: Physics Archery Lab Hero Card */}
-        {renderPhysicsArcheryCard()}
-
-        {isHosteller ? (
-          <>
-            {/* Hosteller: Upcoming Parent Call / Gate Pass Status */}
-            <section className="space-y-3">
-              <h2 className="text-sm font-bold tracking-tight text-[#1C1917] px-1">
-                Parent Call & Gate Pass Status
-              </h2>
-              {studentRequests.length === 0 ? (
-                <div className="bg-white/88 backdrop-blur-md rounded-3xl border border-black/[0.05] p-5 text-xs text-[#6B655E]">
-                  No upcoming calls or gate passes scheduled right now.
+      <div className="px-4 lg:px-0 pt-5 lg:pt-2 pb-4 space-y-5 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
+        <div className="space-y-5 lg:col-span-7">
+          {/* Student Greeting Hero Card */}
+          <section className="relative overflow-hidden bg-[#1C1917] text-white rounded-3xl p-5 shadow-[0_16px_38px_-12px_rgba(28,25,23,0.4)]">
+            <div
+              aria-hidden="true"
+              className="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-[#FF7300]/25 blur-2xl pointer-events-none"
+            />
+            <div className="relative z-10 flex items-center justify-between gap-3">
+              <div className="space-y-3 min-w-0">
+                <span className="inline-flex px-3 py-1 rounded-full bg-[#D3D405] text-[#1C1917] text-[11px] font-extrabold">
+                  {statusPillLabel}
+                </span>
+                <div>
+                  <h1 className="text-[25px] lg:text-[28px] font-extrabold tracking-tight leading-tight truncate">
+                    Vanakkam, {student.name}
+                  </h1>
+                  <p className="text-xs text-white/70 mt-1 tabular-nums">
+                    {student.admissionNo} · {student.academicProfile.classSection}
+                  </p>
                 </div>
-              ) : (
-                <div className="space-y-3">
-                  {studentRequests.slice(0, 2).map((req) => {
-                    const isApproved = req.status === 'Approved';
-                    const isPending = req.status === 'Pending';
-                    const StatusIcon = isApproved
-                      ? CheckCircle2
-                      : isPending
-                      ? Clock
-                      : XCircle;
-                    const badgeClass = isApproved
-                      ? 'bg-[#D3D405] text-[#1C1917]'
-                      : isPending
-                      ? 'bg-[#FF7300]/15 text-[#C85600]'
-                      : 'bg-[#FEE2E2] text-[#991B1B]';
-
-                    return (
-                      <div
-                        key={req.id}
-                        className="bg-white/90 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] p-4.5 space-y-1.5"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-1.5 text-xs font-bold text-[#1C1917]">
-                            {req.type === 'Scheduled Call' ? (
-                              <Phone className="w-3.5 h-3.5 text-[#FF7300]" />
-                            ) : (
-                              <DoorOpen className="w-3.5 h-3.5 text-[#FF7300]" />
-                            )}
-                            <span>{req.type}</span>
-                          </div>
-                          <span
-                            className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold inline-flex items-center gap-1 ${badgeClass}`}
-                          >
-                            <StatusIcon className="w-3 h-3" />
-                            <span>{req.status}</span>
-                          </span>
-                        </div>
-                        <p className="text-sm font-bold text-[#1C1917] tabular-nums">
-                          {req.dateLabel} · {req.timeWindow}
-                        </p>
-                        {req.wardenNote && (
-                          <p className="text-xs text-[#6B655E] leading-snug">
-                            {req.wardenNote}
-                          </p>
-                        )}
-                      </div>
-                    );
-                  })}
+              </div>
+              {student.photoDataUrl && (
+                <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 border-[#D3D405]/70 shadow-lg shrink-0">
+                  <img
+                    src={student.photoDataUrl}
+                    alt={student.name}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               )}
-            </section>
+            </div>
+          </section>
 
-            {/* Hosteller: Today's Vegetarian Cafeteria Menu */}
+          {/* Mobile Physics Archery Card (shown right under Hero on mobile, moved to right column on lg+) */}
+          <div className="lg:hidden">{renderPhysicsArcheryCard()}</div>
+
+          {isHosteller ? (
+            /* Hosteller: Today's Vegetarian Cafeteria Menu */
             <section className="bg-white/90 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] overflow-hidden">
               <button
                 type="button"
@@ -359,11 +298,11 @@ export function StudentView({
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="divide-y divide-black/[0.05] bg-[#F4ECDC]/50 rounded-2xl border border-black/[0.04]">
+                  <div className="divide-y divide-black/[0.05] md:divide-y-0 md:grid md:grid-cols-2 md:gap-2.5 md:p-2.5 bg-[#F4ECDC]/50 rounded-2xl border border-black/[0.04]">
                     {state.menu.map((meal) => {
                       const Icon = MEAL_ICONS[meal.id];
                       return (
-                        <div key={meal.id} className="p-3.5 space-y-1">
+                        <div key={meal.id} className="p-3.5 md:bg-white/90 md:rounded-xl md:border md:border-black/[0.05] space-y-1">
                           <div className="flex items-center justify-between text-xs">
                             <span className="font-bold text-[#1C1917] inline-flex items-center gap-1.5">
                               <Icon className="w-3.5 h-3.5 text-[#FF7300]" />
@@ -385,30 +324,8 @@ export function StudentView({
                 </div>
               )}
             </section>
-
-            {/* Hosteller: Daily Gurukul Schedule */}
-            <section className="space-y-3">
-              <h2 className="text-sm font-bold tracking-tight text-[#1C1917] px-1">
-                Daily Gurukul Schedule
-              </h2>
-              <div className="bg-white/90 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] divide-y divide-black/[0.05]">
-                {HOSTELLER_SCHEDULE.map((slot) => (
-                  <div key={slot.time} className="p-4 flex items-start gap-3.5">
-                    <span className="text-xs font-extrabold text-[#C85600] tabular-nums w-[62px] shrink-0 pt-0.5">
-                      {slot.time}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-sm font-bold text-[#1C1917]">{slot.title}</p>
-                      <p className="text-xs text-[#6B655E] mt-0.5">{slot.detail}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-          </>
-        ) : (
-          <>
-            {/* Day Scholar: Live Van #04 GPS Map & ETA Card */}
+          ) : (
+            /* Day Scholar: Live Van #04 GPS Map & ETA Card */
             <section className="bg-white/90 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_12px_32px_-12px_rgba(28,25,23,0.12)] p-4.5 space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
@@ -474,7 +391,7 @@ export function StudentView({
                 arrivedAtCampus={state.vanTracker.arrivedAtCampus}
                 delayAlertActive={state.vanTracker.delayAlertActive}
                 delayMinutes={state.vanTracker.delayMinutes}
-                heightClass="h-[235px]"
+                heightClass="h-[235px] lg:h-[360px]"
               />
 
               <button
@@ -486,8 +403,98 @@ export function StudentView({
                 <span>My Van & Gate QR Pass</span>
               </button>
             </section>
+          )}
+        </div>
 
-            {/* Day Scholar: Today's Class Schedule */}
+        {/* Right Column on Desktop: Physics Archery Lab + Passes/Schedule */}
+        <div className="space-y-5 lg:col-span-5">
+          <div className="hidden lg:block">{renderPhysicsArcheryCard()}</div>
+
+          {isHosteller ? (
+            <>
+              {/* Hosteller: Upcoming Parent Call / Gate Pass Status */}
+              <section className="space-y-3">
+                <h2 className="text-sm font-bold tracking-tight text-[#1C1917] px-1">
+                  Parent Call & Gate Pass Status
+                </h2>
+                {studentRequests.length === 0 ? (
+                  <div className="bg-white/88 backdrop-blur-md rounded-3xl border border-black/[0.05] p-5 text-xs text-[#6B655E]">
+                    No upcoming calls or gate passes scheduled right now.
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {studentRequests.slice(0, 2).map((req) => {
+                      const isApproved = req.status === 'Approved';
+                      const isPending = req.status === 'Pending';
+                      const StatusIcon = isApproved
+                        ? CheckCircle2
+                        : isPending
+                        ? Clock
+                        : XCircle;
+                      const badgeClass = isApproved
+                        ? 'bg-[#D3D405] text-[#1C1917]'
+                        : isPending
+                        ? 'bg-[#FF7300]/15 text-[#C85600]'
+                        : 'bg-[#FEE2E2] text-[#991B1B]';
+
+                      return (
+                        <div
+                          key={req.id}
+                          className="bg-white/90 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] p-4.5 space-y-1.5"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-1.5 text-xs font-bold text-[#1C1917]">
+                              {req.type === 'Scheduled Call' ? (
+                                <Phone className="w-3.5 h-3.5 text-[#FF7300]" />
+                              ) : (
+                                <DoorOpen className="w-3.5 h-3.5 text-[#FF7300]" />
+                              )}
+                              <span>{req.type}</span>
+                            </div>
+                            <span
+                              className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold inline-flex items-center gap-1 ${badgeClass}`}
+                            >
+                              <StatusIcon className="w-3 h-3" />
+                              <span>{req.status}</span>
+                            </span>
+                          </div>
+                          <p className="text-sm font-bold text-[#1C1917] tabular-nums">
+                            {req.dateLabel} · {req.timeWindow}
+                          </p>
+                          {req.wardenNote && (
+                            <p className="text-xs text-[#6B655E] leading-snug">
+                              {req.wardenNote}
+                            </p>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+
+              {/* Hosteller: Daily Gurukul Schedule */}
+              <section className="space-y-3">
+                <h2 className="text-sm font-bold tracking-tight text-[#1C1917] px-1">
+                  Daily Gurukul Schedule
+                </h2>
+                <div className="bg-white/90 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] divide-y divide-black/[0.05]">
+                  {HOSTELLER_SCHEDULE.map((slot) => (
+                    <div key={slot.time} className="p-4 flex items-start gap-3.5">
+                      <span className="text-xs font-extrabold text-[#C85600] tabular-nums w-[62px] shrink-0 pt-0.5">
+                        {slot.time}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold text-[#1C1917]">{slot.title}</p>
+                        <p className="text-xs text-[#6B655E] mt-0.5">{slot.detail}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            </>
+          ) : (
+            /* Day Scholar: Today's Class Schedule */
             <section className="space-y-3">
               <h2 className="text-sm font-bold tracking-tight text-[#1C1917] px-1">
                 Today’s Class Schedule
@@ -506,72 +513,74 @@ export function StudentView({
                 ))}
               </div>
             </section>
+          )}
+        </div>
 
-            {/* Scannable Student QR Pass Modal */}
-            <AnimatePresence>
-              {qrModalOpen && (
+        {/* Scannable Student QR Pass Modal */}
+        {!isHosteller && (
+          <AnimatePresence>
+            {qrModalOpen && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                role="dialog"
+                aria-modal="true"
+                aria-label="Student Van and Gate QR Pass"
+                onClick={(e) => {
+                  if (e.target === e.currentTarget) setQrModalOpen(false);
+                }}
+                className="fixed inset-0 md:absolute lg:fixed z-50 bg-[#1C1917]/55 backdrop-blur-[3px] flex items-center justify-center p-5"
+              >
                 <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  role="dialog"
-                  aria-modal="true"
-                  aria-label="Student Van and Gate QR Pass"
-                  onClick={(e) => {
-                    if (e.target === e.currentTarget) setQrModalOpen(false);
-                  }}
-                  className="fixed inset-0 md:absolute z-50 bg-[#1C1917]/55 backdrop-blur-[3px] flex items-center justify-center p-5"
+                  initial={{ opacity: 0, scale: 0.94, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.94, y: 12 }}
+                  transition={{ type: 'spring', damping: 26, stiffness: 320 }}
+                  className="w-full max-w-[340px] bg-[#F4ECDC] rounded-3xl border border-black/10 shadow-2xl overflow-hidden"
                 >
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.94, y: 12 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.94, y: 12 }}
-                    transition={{ type: 'spring', damping: 26, stiffness: 320 }}
-                    className="w-full max-w-[340px] bg-[#F4ECDC] rounded-3xl border border-black/10 shadow-2xl overflow-hidden"
-                  >
-                    <div className="bg-[#1C1917] text-white px-5 py-4 flex items-center justify-between">
-                      <div>
-                        <p className="text-[11px] text-[#D3D405] font-bold">
-                          Ishethra Connect · Digital Gate ID
-                        </p>
-                        <h3 className="text-base font-extrabold tracking-tight mt-0.5">
-                          {student.name}
-                        </h3>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setQrModalOpen(false)}
-                        aria-label="Close QR Pass"
-                        className="min-h-[38px] min-w-[38px] -mr-2 rounded-full flex items-center justify-center text-white/75 hover:bg-white/10"
-                      >
-                        <X className="w-5 h-5" />
-                      </button>
+                  <div className="bg-[#1C1917] text-white px-5 py-4 flex items-center justify-between">
+                    <div>
+                      <p className="text-[11px] text-[#D3D405] font-bold">
+                        Ishethra Connect · Digital Gate ID
+                      </p>
+                      <h3 className="text-base font-extrabold tracking-tight mt-0.5">
+                        {student.name}
+                      </h3>
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => setQrModalOpen(false)}
+                      aria-label="Close QR Pass"
+                      className="min-h-[38px] min-w-[38px] -mr-2 rounded-full flex items-center justify-center text-white/75 hover:bg-white/10"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  </div>
 
-                    <div className="p-6 flex flex-col items-center text-center space-y-4">
-                      <div className="p-3 bg-white rounded-3xl shadow-md border border-black/[0.06]">
-                        <StudentQrSvg code={student.admissionNo} />
-                      </div>
-                      <div>
-                        <span className="px-3.5 py-1 rounded-full bg-[#D3D405] text-[#1C1917] text-xs font-extrabold tabular-nums">
-                          {student.admissionNo}
-                        </span>
-                        <p className="text-sm font-bold text-[#1C1917] mt-2.5">
-                          {student.academicProfile.classSection}
-                        </p>
-                        <p className="text-xs text-[#6B655E] mt-0.5">
-                          {assignedRoute.name} Route · {assignedRoute.vanNumber}
-                        </p>
-                      </div>
-                      <p className="text-[11px] text-[#6B655E] leading-relaxed">
-                        Show this QR code when boarding {assignedRoute.vanNumber} and at the Pungambadi Campus Gate.
+                  <div className="p-6 flex flex-col items-center text-center space-y-4">
+                    <div className="p-3 bg-white rounded-3xl shadow-md border border-black/[0.06]">
+                      <StudentQrSvg code={student.admissionNo} />
+                    </div>
+                    <div>
+                      <span className="px-3.5 py-1 rounded-full bg-[#D3D405] text-[#1C1917] text-xs font-extrabold tabular-nums">
+                        {student.admissionNo}
+                      </span>
+                      <p className="text-sm font-bold text-[#1C1917] mt-2.5">
+                        {student.academicProfile.classSection}
+                      </p>
+                      <p className="text-xs text-[#6B655E] mt-0.5">
+                        {assignedRoute.name} Route · {assignedRoute.vanNumber}
                       </p>
                     </div>
-                  </motion.div>
+                    <p className="text-[11px] text-[#6B655E] leading-relaxed">
+                      Show this QR code when boarding {assignedRoute.vanNumber} and at the Pungambadi Campus Gate.
+                    </p>
+                  </div>
                 </motion.div>
-              )}
-            </AnimatePresence>
-          </>
+              </motion.div>
+            )}
+          </AnimatePresence>
         )}
       </div>
     );
@@ -581,45 +590,52 @@ export function StudentView({
   if (activeTab === 'homework') {
     const remaining = studentHomework.filter((h) => !h.completedBy?.[admissionNo]).length;
     return (
-      <div className="px-4 pt-5 pb-4 space-y-5">
-        <section className="flex items-end justify-between gap-3">
-          <div>
-            <p className="text-xs font-medium text-[#6B655E]">
-              {student.academicProfile.classSection}
-            </p>
-            <h1 className="text-[26px] font-extrabold tracking-tight text-[#1C1917] leading-tight mt-0.5">
-              My Homework
-            </h1>
+      <div className="px-4 lg:px-0 pt-5 lg:pt-2 pb-4 space-y-5">
+        <section className="space-y-4 lg:space-y-0 lg:flex lg:items-end lg:justify-between lg:gap-4">
+          <div className="flex items-end justify-between gap-3 lg:block">
+            <div>
+              <p className="text-xs font-medium text-[#6B655E]">
+                {student.academicProfile.classSection}
+              </p>
+              <h1 className="text-[26px] lg:text-[28px] font-extrabold tracking-tight text-[#1C1917] leading-tight mt-0.5">
+                My Homework
+              </h1>
+            </div>
+            <span className="lg:hidden px-3 py-1 rounded-full bg-[#D3D405] text-[#1C1917] text-xs font-extrabold tabular-nums">
+              {remaining} to do
+            </span>
           </div>
-          <span className="px-3 py-1 rounded-full bg-[#D3D405] text-[#1C1917] text-xs font-extrabold tabular-nums">
-            {remaining} to do
-          </span>
+
+          <div className="flex items-center gap-3">
+            <span className="hidden lg:inline-flex px-3.5 py-1.5 rounded-full bg-[#D3D405] text-[#1C1917] text-xs font-extrabold tabular-nums">
+              {remaining} to do
+            </span>
+            {/* Sleek #FF7300 Scan Handwritten Work (AI Tutor) Entry Button */}
+            <button
+              type="button"
+              onClick={() => setScannerOpen(true)}
+              className="w-full lg:w-auto min-h-[50px] lg:min-h-[44px] px-4 lg:px-5 rounded-2xl bg-[#FF7300] hover:bg-[#E66700] text-white text-xs font-extrabold inline-flex items-center justify-center gap-2 shadow-[0_10px_26px_-6px_rgba(255,115,0,0.52)] active:scale-[0.97] transition-all whitespace-nowrap"
+            >
+              <ScanLine className="w-4.5 h-4.5 shrink-0" />
+              <span>Scan Handwritten Work (AI Tutor)</span>
+            </button>
+          </div>
         </section>
 
-        {/* Sleek #FF7300 Scan Handwritten Work (AI Tutor) Entry Button */}
-        <button
-          type="button"
-          onClick={() => setScannerOpen(true)}
-          className="w-full min-h-[50px] px-4 rounded-2xl bg-[#FF7300] hover:bg-[#E66700] text-white text-xs font-extrabold inline-flex items-center justify-center gap-2 shadow-[0_10px_26px_-6px_rgba(255,115,0,0.52)] active:scale-[0.97] transition-all"
-        >
-          <ScanLine className="w-4.5 h-4.5 shrink-0" />
-          <span>Scan Handwritten Work (AI Tutor)</span>
-        </button>
-
-        <section className="bg-white/90 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] divide-y divide-black/[0.05]">
-          {studentHomework.length === 0 ? (
-            <div className="p-8 text-center text-xs text-[#6B655E]">
-              All caught up! No pending assignments.
-            </div>
-          ) : (
-            studentHomework.map((hw) => {
+        {studentHomework.length === 0 ? (
+          <section className="bg-white/90 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] p-8 text-center text-xs text-[#6B655E]">
+            All caught up! No pending assignments.
+          </section>
+        ) : (
+          <section className="bg-white/90 lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none rounded-3xl lg:rounded-none border border-black/[0.05] lg:border-0 shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] lg:shadow-none divide-y divide-black/[0.05] lg:divide-y-0 lg:grid lg:grid-cols-2 lg:gap-4">
+            {studentHomework.map((hw) => {
               const isDone = Boolean(hw.completedBy?.[admissionNo]);
               return (
                 <button
                   key={hw.id}
                   type="button"
                   onClick={() => toggleHomeworkCompleted(hw.id, admissionNo)}
-                  className="w-full p-5 text-left flex items-start gap-3.5 active:scale-[0.99] transition-transform"
+                  className="w-full p-5 text-left flex items-start gap-3.5 active:scale-[0.99] transition-transform lg:bg-white/92 lg:rounded-3xl lg:border lg:border-black/[0.05] lg:shadow-[0_8px_24px_-12px_rgba(28,25,23,0.1)]"
                 >
                   <div
                     className={`w-5 h-5 mt-0.5 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
@@ -653,9 +669,9 @@ export function StudentView({
                   </div>
                 </button>
               );
-            })
-          )}
-        </section>
+            })}
+          </section>
+        )}
 
         <HandwrittenScannerDrawer
           open={scannerOpen}
@@ -671,54 +687,59 @@ export function StudentView({
   // TAB 3: MARKS
   if (activeTab === 'marks') {
     return (
-      <div className="px-4 pt-5 pb-4 space-y-5">
+      <div className="px-4 lg:px-0 pt-5 lg:pt-2 pb-4 space-y-5">
         <section>
           <p className="text-xs font-medium text-[#6B655E]">
             {student.examResults.examName} · Updated {student.examResults.updatedAt}
           </p>
-          <h1 className="text-[26px] font-extrabold tracking-tight text-[#1C1917] leading-tight mt-0.5">
+          <h1 className="text-[26px] lg:text-[28px] font-extrabold tracking-tight text-[#1C1917] leading-tight mt-0.5">
             ICSE Test Marks
           </h1>
         </section>
 
-        <section className="bg-[#1C1917] text-white rounded-3xl p-5 flex items-center justify-between gap-3">
-          <div>
-            <p className="text-xs text-white/65">Overall Percentage</p>
-            <p className="text-3xl font-extrabold tabular-nums mt-1">
-              {examSummary.percentage}%
-            </p>
-            <p className="text-xs text-white/65 mt-0.5 tabular-nums">
-              {examSummary.total} / {examSummary.maxTotal} Marks
-            </p>
-          </div>
-          <span className="px-4 py-2 rounded-2xl bg-[#D3D405] text-[#1C1917] text-base font-extrabold">
-            Grade {examSummary.grade}
-          </span>
-        </section>
-
-        <section className="bg-white/90 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] divide-y divide-black/[0.05]">
-          {student.examResults.subjects.map((row) => (
-            <div key={row.subject} className="p-4.5 flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="text-sm font-bold text-[#1C1917]">{row.subject}</p>
-                {row.remark && (
-                  <p className="text-xs text-[#6B655E] leading-snug mt-0.5">
-                    {row.remark}
-                  </p>
-                )}
-              </div>
-              <div className="text-right shrink-0 tabular-nums">
-                <p className="text-sm font-extrabold text-[#1C1917]">
-                  {row.score}
-                  <span className="text-xs font-normal text-[#6B655E]">/100</span>
-                </p>
-                <p className="text-[11px] font-bold text-[#C85600]">
-                  {getIcseGrade(row.score)}
-                </p>
-              </div>
+        <div className="space-y-5 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
+          <section className="lg:col-span-4 lg:sticky lg:top-4 bg-[#1C1917] text-white rounded-3xl p-5 lg:p-6 flex items-center justify-between lg:flex-col lg:items-start gap-3 lg:gap-5 shadow-[0_14px_34px_-12px_rgba(28,25,23,0.4)]">
+            <div>
+              <p className="text-xs text-white/65">Overall Percentage</p>
+              <p className="text-3xl lg:text-4xl font-extrabold tabular-nums mt-1">
+                {examSummary.percentage}%
+              </p>
+              <p className="text-xs text-white/65 mt-1 tabular-nums">
+                {examSummary.total} / {examSummary.maxTotal} Marks
+              </p>
             </div>
-          ))}
-        </section>
+            <span className="px-4 py-2 rounded-2xl bg-[#D3D405] text-[#1C1917] text-base font-extrabold">
+              Grade {examSummary.grade}
+            </span>
+          </section>
+
+          <section className="lg:col-span-8 bg-white/90 lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none rounded-3xl lg:rounded-none border border-black/[0.05] lg:border-0 shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] lg:shadow-none divide-y divide-black/[0.05] lg:divide-y-0 lg:grid lg:grid-cols-2 lg:gap-3.5">
+            {student.examResults.subjects.map((row) => (
+              <div
+                key={row.subject}
+                className="p-4.5 flex items-start justify-between gap-3 lg:bg-white/92 lg:rounded-3xl lg:border lg:border-black/[0.05] lg:shadow-[0_8px_24px_-12px_rgba(28,25,23,0.1)]"
+              >
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-[#1C1917]">{row.subject}</p>
+                  {row.remark && (
+                    <p className="text-xs text-[#6B655E] leading-snug mt-0.5">
+                      {row.remark}
+                    </p>
+                  )}
+                </div>
+                <div className="text-right shrink-0 tabular-nums">
+                  <p className="text-sm font-extrabold text-[#1C1917]">
+                    {row.score}
+                    <span className="text-xs font-normal text-[#6B655E]">/100</span>
+                  </p>
+                  <p className="text-[11px] font-bold text-[#C85600]">
+                    {getIcseGrade(row.score)}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </section>
+        </div>
       </div>
     );
   }
@@ -730,94 +751,98 @@ export function StudentView({
   );
 
   return (
-    <div className="px-4 pt-5 pb-4 space-y-5">
+    <div className="px-4 lg:px-0 pt-5 lg:pt-2 pb-4 space-y-5">
       <section>
         <p className="text-xs font-medium text-[#6B655E]">
           {student.admissionNo} · Holistic Milestones
         </p>
-        <h1 className="text-[26px] font-extrabold tracking-tight text-[#1C1917] leading-tight mt-0.5">
+        <h1 className="text-[26px] lg:text-[28px] font-extrabold tracking-tight text-[#1C1917] leading-tight mt-0.5">
           My Portfolio
         </h1>
       </section>
 
-      {/* Play & Learn: Physics Archery Lab Hero Card */}
-      {renderPhysicsArcheryCard()}
+      <div className="space-y-5 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
+        {/* Play & Learn: Physics Archery Lab Hero Card */}
+        <div className="lg:col-span-5">{renderPhysicsArcheryCard()}</div>
 
-      {/* Animated SVG Radial Progress Rings */}
-      <section className="bg-white/90 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] p-5 space-y-4">
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <h2 className="text-base font-bold tracking-tight text-[#1C1917]">
-              Body, Mind & Soul
-            </h2>
-            <p className="text-xs text-[#6B655E]">Gurukula growth index</p>
-          </div>
-          <Sparkles className="w-4.5 h-4.5 text-[#FF7300]" />
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 pt-1">
-          <HolisticRadialRing
-            label="Body"
-            subtitle="Yoga & Archery"
-            value={student.bodyScore}
-            strokeColor="#FF7300"
-            glowColor="rgba(255, 115, 0, 0.35)"
-          />
-          <HolisticRadialRing
-            label="Mind"
-            subtitle="ICSE & Physics"
-            value={mindScore}
-            strokeColor="#D3D405"
-            glowColor="rgba(211, 212, 5, 0.45)"
-          />
-          <HolisticRadialRing
-            label="Soul"
-            subtitle="Seva & Calm"
-            value={student.soulScore}
-            strokeColor="#FF7300"
-            glowColor="rgba(255, 115, 0, 0.35)"
-          />
-        </div>
-      </section>
-
-      {/* Earned Gurukul Badges */}
-      <section className="space-y-3">
-        <div className="flex items-center gap-2 px-1">
-          <Award className="w-4 h-4 text-[#FF7300]" />
-          <h2 className="text-sm font-bold tracking-tight text-[#1C1917]">
-            Earned Gurukul Badges
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          {student.badges.map((badge) => {
-            const isPhysicsArcher = badge.title === 'Physics Archer';
-            return (
-              <div
-                key={badge.title}
-                className={`rounded-2xl p-4 flex flex-col justify-between gap-2 transition-all ${
-                  isPhysicsArcher
-                    ? 'bg-[#D3D405] text-[#1C1917] border border-[#1C1917]/10 shadow-[0_10px_28px_-8px_rgba(211,212,5,0.75)]'
-                    : 'bg-white/90 backdrop-blur-md border border-black/[0.05] shadow-[0_6px_20px_-10px_rgba(28,25,23,0.08)]'
-                }`}
-              >
-                <span
-                  className={`self-start px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-                    isPhysicsArcher
-                      ? 'bg-[#1C1917] text-[#D3D405]'
-                      : 'bg-[#D3D405] text-[#1C1917]'
-                  }`}
-                >
-                  {badge.category}
-                </span>
-                <p className="text-sm font-extrabold text-[#1C1917] leading-snug">
-                  {badge.title}
-                </p>
+        <div className="space-y-5 lg:col-span-7">
+          {/* Animated SVG Radial Progress Rings */}
+          <section className="bg-white/90 backdrop-blur-md rounded-3xl border border-black/[0.05] shadow-[0_8px_28px_-10px_rgba(28,25,23,0.08)] p-5 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base font-bold tracking-tight text-[#1C1917]">
+                  Body, Mind & Soul
+                </h2>
+                <p className="text-xs text-[#6B655E]">Gurukula growth index</p>
               </div>
-            );
-          })}
+              <Sparkles className="w-4.5 h-4.5 text-[#FF7300]" />
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 pt-1">
+              <HolisticRadialRing
+                label="Body"
+                subtitle="Yoga & Archery"
+                value={student.bodyScore}
+                strokeColor="#FF7300"
+                glowColor="rgba(255, 115, 0, 0.35)"
+              />
+              <HolisticRadialRing
+                label="Mind"
+                subtitle="ICSE & Physics"
+                value={mindScore}
+                strokeColor="#D3D405"
+                glowColor="rgba(211, 212, 5, 0.45)"
+              />
+              <HolisticRadialRing
+                label="Soul"
+                subtitle="Seva & Calm"
+                value={student.soulScore}
+                strokeColor="#FF7300"
+                glowColor="rgba(255, 115, 0, 0.35)"
+              />
+            </div>
+          </section>
+
+          {/* Earned Gurukul Badges */}
+          <section className="space-y-3">
+            <div className="flex items-center gap-2 px-1">
+              <Award className="w-4 h-4 text-[#FF7300]" />
+              <h2 className="text-sm font-bold tracking-tight text-[#1C1917]">
+                Earned Gurukul Badges
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
+              {student.badges.map((badge) => {
+                const isPhysicsArcher = badge.title === 'Physics Archer';
+                return (
+                  <div
+                    key={badge.title}
+                    className={`rounded-2xl p-4 flex flex-col justify-between gap-2 transition-all ${
+                      isPhysicsArcher
+                        ? 'bg-[#D3D405] text-[#1C1917] border border-[#1C1917]/10 shadow-[0_10px_28px_-8px_rgba(211,212,5,0.75)]'
+                        : 'bg-white/90 backdrop-blur-md border border-black/[0.05] shadow-[0_6px_20px_-10px_rgba(28,25,23,0.08)]'
+                    }`}
+                  >
+                    <span
+                      className={`self-start px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
+                        isPhysicsArcher
+                          ? 'bg-[#1C1917] text-[#D3D405]'
+                          : 'bg-[#D3D405] text-[#1C1917]'
+                      }`}
+                    >
+                      {badge.category}
+                    </span>
+                    <p className="text-sm font-extrabold text-[#1C1917] leading-snug">
+                      {badge.title}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
     </div>
   );
 }

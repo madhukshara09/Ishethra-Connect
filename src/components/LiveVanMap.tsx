@@ -286,13 +286,35 @@ export function LiveVanMap({
     satLabelsLayerRef.current = satLabelsLayer;
     routeLayerGroupRef.current = routeGroup;
 
-    // Ensure crisp tile layout after parent motion transitions finish
+    // Ensure crisp tile layout after parent motion transitions and responsive layout resizes
+    let rafId: number | null = null;
+    const scheduleInvalidate = () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        map.invalidateSize({ animate: false });
+        rafId = null;
+      });
+    };
+
     const resizeTimer = window.setTimeout(() => {
-      map.invalidateSize();
+      map.invalidateSize({ animate: false });
     }, 260);
+
+    window.addEventListener('resize', scheduleInvalidate);
+
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && mapContainerRef.current) {
+      resizeObserver = new ResizeObserver(() => {
+        scheduleInvalidate();
+      });
+      resizeObserver.observe(mapContainerRef.current);
+    }
 
     return () => {
       window.clearTimeout(resizeTimer);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', scheduleInvalidate);
+      resizeObserver?.disconnect();
       map.remove();
       mapInstanceRef.current = null;
       roadLayerRef.current = null;

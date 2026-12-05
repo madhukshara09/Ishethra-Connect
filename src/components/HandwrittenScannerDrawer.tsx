@@ -227,14 +227,14 @@ export function HandwrittenScannerDrawer({
           onClick={(e) => {
             if (e.target === e.currentTarget && !scanning) onClose();
           }}
-          className="fixed inset-0 md:absolute z-50 bg-[#1C1917]/55 backdrop-blur-[3px] flex items-end justify-center"
+          className="fixed inset-0 md:absolute lg:fixed z-50 bg-[#1C1917]/55 backdrop-blur-[3px] flex items-end lg:items-center justify-center lg:p-6"
         >
           <motion.div
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 330 }}
-            className="w-full max-w-[430px] bg-[#F4ECDC] rounded-t-[30px] border-t border-black/10 max-h-[90%] flex flex-col overflow-hidden shadow-2xl"
+            className="w-full max-w-[430px] lg:max-w-2xl bg-[#F4ECDC] rounded-t-[30px] lg:rounded-3xl border-t lg:border border-black/10 max-h-[90%] lg:max-h-[88vh] flex flex-col overflow-hidden shadow-2xl"
           >
             {/* Header */}
             <div className="px-5 pt-4 pb-3.5 bg-[#1C1917] text-white flex items-center justify-between gap-3 shrink-0">
@@ -356,7 +356,7 @@ export function HandwrittenScannerDrawer({
                   <img
                     src={image.dataUrl}
                     alt={image.label}
-                    className="w-full max-h-[210px] object-contain bg-[#FAF6EC]"
+                    className="w-full max-h-[210px] lg:max-h-[280px] object-contain bg-[#FAF6EC]"
                   />
 
                   {scanning && (

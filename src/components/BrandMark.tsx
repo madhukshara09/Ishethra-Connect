@@ -59,13 +59,21 @@ export function BrandLogoBadge({
 
 interface BrandWordmarkProps {
   size?: 'sm' | 'lg';
+  darkSurface?: boolean;
 }
 
-export function BrandWordmark({ size = 'sm' }: BrandWordmarkProps) {
+export function BrandWordmark({
+  size = 'sm',
+  darkSurface = false,
+}: BrandWordmarkProps) {
+  const primaryTextClass = darkSurface ? 'text-[#F4ECDC]' : 'text-[#1C1917]';
+
   if (size === 'lg') {
     return (
-      <span className="inline-flex items-baseline gap-1.5 leading-none">
-        <span className="font-brand-ishethra font-bold tracking-wide text-[#1C1917] text-[27px]">
+      <span className="inline-flex items-baseline gap-1.5 leading-none whitespace-nowrap">
+        <span
+          className={`font-brand-ishethra font-bold tracking-wide ${primaryTextClass} text-[27px]`}
+        >
           Ishethra
         </span>
         <span className="font-brand-connect font-medium text-[#FF7300] text-[24px] tracking-tight">
@@ -77,7 +85,9 @@ export function BrandWordmark({ size = 'sm' }: BrandWordmarkProps) {
 
   return (
     <span className="inline-flex items-baseline gap-1 leading-none whitespace-nowrap">
-      <span className="font-brand-ishethra font-bold tracking-wide text-[#1C1917] text-[16.5px]">
+      <span
+        className={`font-brand-ishethra font-bold tracking-wide ${primaryTextClass} text-[16.5px]`}
+      >
         Ishethra
       </span>
       <span className="font-brand-connect font-medium text-[#FF7300] text-[15.5px] tracking-tight">
