@@ -29,12 +29,9 @@ interface LatLngPoint {
   lng: number;
 }
 
-const ROAD_TILE_URL =
-  'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+const ROAD_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const SATELLITE_TILE_URL =
   'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
-const SATELLITE_LABELS_URL =
-  'https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png';
 
 function haversineKm(a: LatLngPoint, b: LatLngPoint): number {
   const R = 6371;
@@ -173,7 +170,6 @@ export function LiveVanMap({
   const mapInstanceRef = useRef<L.Map | null>(null);
   const roadLayerRef = useRef<L.TileLayer | null>(null);
   const satLayerRef = useRef<L.TileLayer | null>(null);
-  const satLabelsLayerRef = useRef<L.TileLayer | null>(null);
   const routeLayerGroupRef = useRef<L.LayerGroup | null>(null);
   const traversedLineRef = useRef<L.Polyline | null>(null);
   const vanMarkerRef = useRef<L.Marker | null>(null);
@@ -260,20 +256,13 @@ export function LiveVanMap({
     });
 
     const roadLayer = L.tileLayer(ROAD_TILE_URL, {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      subdomains: 'abcd',
+      attribution: '© OpenStreetMap contributors',
       maxZoom: 19,
     });
 
     const satLayer = L.tileLayer(SATELLITE_TILE_URL, {
-      attribution: 'Tiles &copy; Esri',
+      attribution: 'Tiles © Esri',
       maxZoom: 18,
-    });
-
-    const satLabelsLayer = L.tileLayer(SATELLITE_LABELS_URL, {
-      subdomains: 'abcd',
-      maxZoom: 19,
-      opacity: 0.92,
     });
 
     roadLayer.addTo(map);
@@ -283,7 +272,6 @@ export function LiveVanMap({
     mapInstanceRef.current = map;
     roadLayerRef.current = roadLayer;
     satLayerRef.current = satLayer;
-    satLabelsLayerRef.current = satLabelsLayer;
     routeLayerGroupRef.current = routeGroup;
 
     // Ensure crisp tile layout after parent motion transitions and responsive layout resizes
@@ -319,7 +307,6 @@ export function LiveVanMap({
       mapInstanceRef.current = null;
       roadLayerRef.current = null;
       satLayerRef.current = null;
-      satLabelsLayerRef.current = null;
       routeLayerGroupRef.current = null;
       traversedLineRef.current = null;
       vanMarkerRef.current = null;
@@ -331,16 +318,13 @@ export function LiveVanMap({
     const map = mapInstanceRef.current;
     const roadLayer = roadLayerRef.current;
     const satLayer = satLayerRef.current;
-    const satLabels = satLabelsLayerRef.current;
-    if (!map || !roadLayer || !satLayer || !satLabels) return;
+    if (!map || !roadLayer || !satLayer) return;
 
     if (mapStyle === 'satellite') {
       if (map.hasLayer(roadLayer)) map.removeLayer(roadLayer);
       if (!map.hasLayer(satLayer)) satLayer.addTo(map);
-      if (!map.hasLayer(satLabels)) satLabels.addTo(map);
     } else {
       if (map.hasLayer(satLayer)) map.removeLayer(satLayer);
-      if (map.hasLayer(satLabels)) map.removeLayer(satLabels);
       if (!map.hasLayer(roadLayer)) roadLayer.addTo(map);
     }
   }, [mapStyle]);
